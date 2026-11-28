@@ -1,0 +1,49 @@
+{
+ "commit": "d5855949e08bb146f8052c8371b2857e4e1b7b3f",
+ "date": "2026-11-28 20:44 UTC",
+ "message": "Merge pull request #115 from Imp3r1us/ballxpit-odin",
+ "notes": [
+  "Poppy Playtime: Chapter 2 (issue #54): 24 achievements, with the 9 trophies, Memory Master, Undef...",
+  "Cuphead (#105): all 42 official achievements, read from the game's own achievement list in your s...",
+  "Untitled Goose Game (#58): 24 achievements, 21 official (finishing, every bonus goal, the four \"Q...",
+  "Disney Epic Mickey: Rebrushed (#101): 34 achievements, 30 official, read from the game's own prog...",
+  "Overcooked! All You Can Eat (#85): 12 achievements, 5 official.",
+  "Reigns: Kings & Queens (#83): 13 achievements, 5 official (the three endings, all deaths, Hecatom...",
+  "SpongeBob: The Patrick Star Game (#63): 9 achievements.",
+  "Tetris Effect: Connected (#62): 8 achievements, the four player-level ones official."
+ ],
+ "app_version": "0.21.0",
+ "module_version": "0.17.0",
+ "files": [
+  {
+   "path": "atmosphere/contents/420000000000AC01/exefs.nsp",
+   "asset": "sys-trophynx.nsp",
+   "size": 952273,
+   "sha256": "9d8aab741364905ad331d5fefca268046aeaabe5ebbc6c276e7e3fffa253aa8f"
+  },
+  {
+   "path": "atmosphere/contents/420000000000AC01/flags/boot2.flag",
+   "asset": "sys-trophynx-flags-boot2.flag",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "atmosphere/contents/420000000000AC01/toolbox.json",
+   "asset": "sys-trophynx-toolbox.json",
+   "size": 92,
+   "sha256": "950061068b5fd9c554891f1e21538f2755dfd2c81073ef753fef0eadc9d7af49"
+  },
+  {
+   "path": "switch/.overlays/TrophyNX.ovl",
+   "asset": "TrophyNX.ovl",
+   "size": 458808,
+   "sha256": "96d20fbc5ae6d709eec57ee838167bc638eada985b8c51870a66d1811bf2e1fd"
+  },
+  {
+   "path": "switch/TrophyNX.nro",
+   "asset": "TrophyNX.nro",
+   "size": 4691614,
+   "sha256": "4558bfd00477a86f4f5f49d3bfd3933f1a2455bc9e1c20600978e7cc767ae983"
+  }
+ ]
+}
