@@ -3,6 +3,7 @@
 #include <cstring>
 #include <dirent.h>
 #include <sys/stat.h>
+#include <set>
 
 bool isCleanText(const std::string& s) {
     if (s.empty()) return false;
