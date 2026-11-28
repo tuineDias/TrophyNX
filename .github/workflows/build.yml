@@ -19,14 +19,24 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Configure devkitPro mirrors
+        run: |
+          echo 'Server = https://pkg.devkitpro.org/packages/$repo/$arch' | sudo tee /etc/pacman.d/mirrorlist
+          echo 'Server = https://mirrors.tuna.tsinghua.edu.cn/devkitpro/packages/$repo/$arch' | sudo tee -a /etc/pacman.d/mirrorlist
+          echo 'Server = https://mirror.nyist.edu.cn/devkitpro/packages/$repo/$arch' | sudo tee -a /etc/pacman.d/mirrorlist
+
       - name: Install dependencies
         run: |
-          dkp-pacman -Sy --noconfirm \
-            switch-dev \
-            libnx \
-            devkitarm-runtime \
-            make \
-            git
+          for i in {1..3}; do
+            dkp-pacman -Sy --noconfirm \
+              switch-dev \
+              libnx \
+              devkitarm-runtime \
+              make \
+              git && break
+            echo "Retry $i/3 failed, waiting 10s..."
+            sleep 10
+          done
 
       - name: Build app (TrophyNX.nro)
         run: |
