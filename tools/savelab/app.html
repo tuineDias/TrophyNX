@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save Lab — TrophyNX</title>
+<style>
+:root{
+  --bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;--text:#e7e9ee;--mute:#9aa1ae;--dim:#6b7280;
+  --acc:#2dd4bf;--acc2:#0f766e;--warn:#f59e0b;--bad:#f87171;--good:#4ade80;
+  --flag:#60a5fa;--counter:#2dd4bf;--bits:#c084fc;--float:#f59e0b;--other:#9aa1ae;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:14px 16px 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;letter-spacing:.2px}
+header h1 span{color:var(--acc)}
+header .game{color:var(--mute);font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+nav button{flex:0 0 auto;background:none;border:0;color:var(--mute);padding:11px 12px;font:inherit;font-size:14px;border-bottom:2px solid transparent;cursor:pointer}
+nav button.on{color:var(--text);border-bottom-color:var(--acc)}
+nav button b{display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:var(--panel2);font-size:11px;margin-right:6px;text-align:center;color:var(--mute)}
+nav button.on b{background:var(--acc2);color:#fff}
+main{max-width:860px;margin:0 auto;padding:12px 12px 120px}
+section{display:none}section.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 10px}
+.card h3{font-size:13px;margin:14px 0 6px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+p{margin:6px 0}.mute{color:var(--mute)}.small{font-size:13px}.mono{font-family:var(--mono);font-size:13px}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 3px}
+input,select,textarea{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:15px}
+textarea{font-family:var(--mono);font-size:13px;min-height:70px}
+input[type=checkbox]{width:auto;margin-right:6px;accent-color:var(--acc)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1 1 140px}.row>.fix{flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 13px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.btn.sm{padding:5px 9px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:none}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.cap{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.cap:first-child{border-top:0}
+.cap .n{flex:0 0 26px;height:26px;border-radius:13px;background:var(--panel2);display:grid;place-items:center;font-size:12px;color:var(--mute);margin-top:6px}
+.cap .body{flex:1;min-width:0}
+.cap input[type=text]{padding:7px 9px}
+.badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.k-flag{color:var(--flag)}.k-counter{color:var(--counter)}.k-bits{color:var(--bits)}.k-float{color:var(--float)}.k-new{color:var(--good)}
+.k-decreasing,.k-variable,.k-noise,.k-timestamp{color:var(--other)}
+.res{border-top:1px solid var(--line);padding:9px 0;display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center}
+.res .where{font-family:var(--mono);font-size:13px}
+.res .vals{grid-column:1/-1;font-family:var(--mono);font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
+.res .vals b{color:var(--text);font-weight:500}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--mute);border-radius:16px;padding:5px 11px;font-size:13px;cursor:pointer}
+.chip.on{color:var(--text);border-color:var(--acc)}
+.note{border-left:3px solid var(--warn);background:#f59e0b14;padding:8px 10px;border-radius:0 8px 8px 0;margin:8px 0;font-size:14px}
+.note.ok{border-color:var(--good);background:#4ade8012}.note.bad{border-color:var(--bad);background:#f8717114}
+.heat{display:flex;height:22px;border-radius:5px;overflow:hidden;margin:6px 0}
+.heat i{flex:1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}.kv dt{color:var(--mute)}.kv dd{margin:0;overflow-wrap:anywhere}
+.ach{border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0;background:var(--panel2)}
+.ach .top{display:flex;gap:8px;align-items:center}
+.ach .top input{font-weight:600}
+.ach textarea{min-height:56px}
+.test{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.test span{font-family:var(--mono);font-size:12px;padding:2px 6px;border-radius:6px;background:var(--panel)}
+.test .met{color:var(--good)}.test .no{color:var(--dim)}.test .err{color:var(--bad)}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:340px;font-size:12px;margin:8px 0}
+details summary{cursor:pointer;color:var(--acc);font-size:14px}
+details ol,details ul{padding-left:20px;margin:6px 0}details li{margin:4px 0}
+.selbar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;z-index:6}
+.selbar.on{display:block}
+.selbar .in{max-width:860px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#000c;color:#fff;padding:9px 14px;border-radius:20px;font-size:14px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+.empty{color:var(--dim);text-align:center;padding:24px 8px}
+.dlg{position:fixed;inset:0;background:#0009;z-index:10;display:none;align-items:flex-end;justify-content:center}
+.dlg.on{display:flex}
+.dlg .box{background:var(--panel);border:1px solid var(--line);border-radius:14px 14px 0 0;width:100%;max-width:640px;max-height:88vh;overflow:auto;padding:16px}
+.cf{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11px;font-weight:700;margin-right:6px}.cf-sure{background:#1f6f43;color:#fff}.cf-maybe{background:#8a6d1a;color:#fff}.cf-unmatched{background:#555;color:#fff}.cf-skip{background:transparent;color:inherit;border:1px solid currentColor;opacity:.6}
+.pcrow{padding:7px 0;border-top:1px solid var(--line)}
+a.btn{text-decoration:none}
+.dlg a:not(.btn),.card a:not(.btn){color:var(--acc);overflow-wrap:anywhere}
+@media(min-width:700px){.dlg{align-items:center}.dlg .box{border-radius:14px}}
+html[data-lang="en"] .l-fr,html[data-lang="fr"] .l-en{display:none!important}
+.hdrLinks{margin-left:auto;display:flex;gap:6px;align-items:center}.hdrLinks a{color:var(--acc);font-size:13px;text-decoration:none}
+</style>
+<script>
+// UI language: saved choice, else the browser's language (French -> fr, anything else -> en). T(english, french).
+var SL_LANG = (function () { try { var s = localStorage.getItem('savelab-lang'); if (s === 'en' || s === 'fr') return s; } catch (e) { } return /^fr\b/i.test(navigator.language || '') ? 'fr' : 'en'; })();
+function T(en, fr) { return SL_LANG === 'fr' ? fr : en; }
+document.documentElement.lang = SL_LANG; document.documentElement.setAttribute('data-lang', SL_LANG);
+</script>
+</head>
+<body>
+<header><h1>Save <span>Lab</span></h1><div class="game" id="hdrGame"></div>
+  <span class="hdrLinks"><a href="https://github.com/Imp3r1us/TrophyNX/blob/main/docs/custom-achievements.md" target="_blank" rel="noopener"><span class="l-en">Guide</span><span class="l-fr">Guide</span></a>
+  <button class="btn sm ghost" id="langBtn" title="Language / Langue"></button></span></header>
+<nav id="tabs">
+  <button data-t="auto" class="on"><b>⚡</b>Auto</button>
+  <button data-t="caps"><b>1</b><span class="l-en">Captures</span><span class="l-fr">Captures</span></button>
+  <button data-t="struct"><b>2</b><span class="l-en">Structure</span><span class="l-fr">Structure</span></button>
+  <button data-t="diff"><b>3</b><span class="l-en">Differences</span><span class="l-fr">Différences</span></button>
+  <button data-t="value"><b>4</b><span class="l-en">Known value</span><span class="l-fr">Valeur connue</span></button>
+  <button data-t="ach"><b>5</b><span class="l-en">Achievements</span><span class="l-fr">Succès</span></button>
+  <button data-t="pc"><b>6</b>PC → Switch</button>
+  <button data-t="key"><b>🔑</b><span class="l-en">Save password</span><span class="l-fr">Mot de passe</span></button>
+</nav>
+<main>
+<div class="card" id="nxPanel" style="display:none"></div>
+
+<!-- 0. AUTO -->
+<section id="s-auto" class="on">
+  <div class="card">
+    <h2><span class="l-en">⚡ Automatic achievement list</span><span class="l-fr">⚡ Liste de succès automatique</span></h2>
+    <p class="small mute l-en">Give two saves of the same game: the tool finds what changed, matches the game's Steam achievements when there are some, names everything and checks it. Everything happens in your browser: your saves are never uploaded.</p>
+    <p class="small mute l-fr">Donnez deux sauvegardes du même jeu : l'outil trouve ce qui a changé, reprend les succès Steam du jeu s'il y en a, nomme tout et vérifie. Tout se passe dans votre navigateur : vos sauvegardes ne sont jamais envoyées.</p>
+    <h3><span class="l-en">1. Game</span><span class="l-fr">1. Jeu</span></h3>
+    <input id="auQ" placeholder="Search a game (name or Title ID)…" data-fr-ph="Rechercher un jeu (nom ou Title ID)…" autocomplete="off">
+    <div id="auHits"></div>
+    <div id="auGame" class="small" style="margin-top:6px"></div>
+    <details id="auManual" style="margin-top:6px"><summary><span class="l-en">Not in the list? Enter it by hand</span><span class="l-fr">Pas dans la liste ? Saisie manuelle</span></summary>
+      <div class="row">
+        <div><label><span class="l-en">Title ID (16 characters)</span><span class="l-fr">Title ID (16 caractères)</span></label><input id="auTid" placeholder="0100XXXXXXXXX000" maxlength="16" autocapitalize="characters"></div>
+        <div><label><span class="l-en">Name</span><span class="l-fr">Nom</span></label><input id="auName"></div>
+      </div>
+      <p class="small mute"><span class="l-en">The Title ID is in <code>scan_report.txt</code> (ZR in TrophyNX) or in the HOME menu's data management.</span><span class="l-fr">Le Title ID est dans <code>scan_report.txt</code> (ZR dans TrophyNX) ou dans la gestion des données du menu HOME.</span></p>
+    </details>
+    <h3><span class="l-en">2. Saves (JKSV backups: the files or the .zip)</span><span class="l-fr">2. Sauvegardes (backups JKSV : les fichiers ou le .zip)</span></h3>
+    <div class="row">
+      <span class="btn file fix"><span class="l-en">Early save</span><span class="l-fr">Save du début</span><input type="file" id="auEarly" multiple></span>
+      <span class="small mute" id="auEarlyInfo"></span>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <span class="btn file fix"><span class="l-en">Advanced save</span><span class="l-fr">Save avancée</span><input type="file" id="auLate" multiple></span>
+      <span class="small mute" id="auLateInfo"></span>
+    </div>
+    <p class="small mute"><span class="l-en">Best: a save right after the intro + your most advanced save (100% is ideal). Only the advanced one works too, but finds less.</span><span class="l-fr">Idéal : une save juste après l'intro + votre save la plus avancée (100 % c'est parfait). Seulement l'avancée marche aussi, mais trouve moins.</span></p>
+    <p style="margin-top:12px"><button class="btn pri" id="auRun"><span class="l-en">⚡ Make my achievement list</span><span class="l-fr">⚡ Créer ma liste de succès</span></button></p>
+    <div id="auOut"></div>
+  </div>
+</section>
+
+<!-- KEY: save passwords -->
+<section id="s-key">
+  <div class="card">
+    <h2><span class="l-en">🔑 Save password (encrypted saves)</span><span class="l-fr">🔑 Mot de passe de sauvegarde (saves chiffrées)</span></h2>
+    <p class="small mute l-en">A few games encrypt their save. TrophyNX needs the game's password once, in a small text file on the SD card. The password is inside the game's own files: TrophyNX never ships it, you get it from <b>your</b> copy. Nothing leaves this browser.</p>
+    <p class="small mute l-fr">Quelques jeux chiffrent leur sauvegarde. TrophyNX a besoin une fois du mot de passe du jeu, dans un petit fichier texte sur la carte SD. Le mot de passe est dans les fichiers du jeu : TrophyNX ne le fournit jamais, vous le tirez de <b>votre</b> copie. Rien ne quitte ce navigateur.</p>
+    <div class="note ok small"><span class="l-en"><b>No PC? Easiest, on the Switch only:</b> dump the one game file below with nxdumptool, then open TrophyNX: it finds the password in the nxdumptool folder and writes the key file itself.</span><span class="l-fr"><b>Pas de PC ? Le plus simple, sur la Switch seule :</b> extrayez le fichier du jeu indiqué ci-dessous avec nxdumptool, puis ouvrez TrophyNX : il trouve le mot de passe dans le dossier de nxdumptool et écrit le fichier de clé tout seul.</span>
+      <a href="https://github.com/Imp3r1us/TrophyNX/blob/main/docs/dumping-guide.md" target="_blank" rel="noopener"><span class="l-en">Step-by-step guide</span><span class="l-fr">Guide pas à pas</span></a></div>
+    <h3><span class="l-en">1. Game</span><span class="l-fr">1. Jeu</span></h3>
+    <select id="kyGame"></select>
+    <div id="kyNeed" class="small" style="margin-top:6px"></div>
+    <h3><span class="l-en">2. The game file</span><span class="l-fr">2. Le fichier du jeu</span></h3>
+    <div class="row"><span class="btn file fix"><span class="l-en">Choose the game file</span><span class="l-fr">Choisir le fichier du jeu</span><input type="file" id="kyAsset"></span><span class="small mute" id="kyAssetInfo"></span></div>
+    <h3><span class="l-en">3. One save of the game (to check the password)</span><span class="l-fr">3. Une sauvegarde du jeu (pour vérifier le mot de passe)</span></h3>
+    <div class="row"><span class="btn file fix"><span class="l-en">Choose a save (file or JKSV .zip)</span><span class="l-fr">Choisir une save (fichier ou .zip JKSV)</span><input type="file" id="kySave" multiple></span><span class="small mute" id="kySaveInfo"></span></div>
+    <p class="small mute"><span class="l-en">Any save works, even a new game. Get it with JKSV, or with TrophyNX (ZR → A records it, ZR → Y shares it over Wi-Fi).</span><span class="l-fr">N'importe quelle save convient, même une nouvelle partie. Récupérez-la avec JKSV, ou avec TrophyNX (ZR → A l'enregistre, ZR → Y la partage en Wi-Fi).</span></p>
+    <p style="margin-top:12px"><button class="btn pri" id="kyRun"><span class="l-en">🔑 Find the password</span><span class="l-fr">🔑 Trouver le mot de passe</span></button></p>
+    <div id="kyOut"></div>
+    <details style="margin-top:10px"><summary class="small"><span class="l-en">I already know the password</span><span class="l-fr">Je connais déjà le mot de passe</span></summary>
+      <div class="row"><input id="kyTyped" type="password" autocomplete="off" spellcheck="false" style="flex:1"><button class="btn sm fix" id="kyTypedDl"><span class="l-en">Make the key file</span><span class="l-fr">Créer le fichier de clé</span></button></div>
+    </details>
+  </div>
+</section>
+
+<!-- 1. CAPTURES -->
+<section id="s-caps">
+  <div class="card">
+    <h2><span class="l-en">Game</span><span class="l-fr">Jeu</span></h2>
+    <select id="gameSel"></select>
+    <div class="row" id="gameCustom" style="display:none">
+      <div><label><span class="l-en">Title ID (16 characters)</span><span class="l-fr">Title ID (16 caractères)</span></label><input id="tid" placeholder="0100XXXXXXXXX000" maxlength="16" autocapitalize="characters"></div>
+      <div><label><span class="l-en">Name</span><span class="l-fr">Nom</span></label><input id="gname" placeholder="Game name" data-fr-ph="Nom du jeu"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="l-en">Save captures</span><span class="l-fr">Captures de sauvegarde</span></h2>
+    <p class="mute small l-en">A capture = the game's save at one moment. Take one, play and do something specific (collect coins, beat a level…), then take another one. At least 2 captures, ideally 3–5.</p>
+    <p class="mute small l-fr">Une capture = la sauvegarde du jeu à un instant donné. Faites-en une, jouez et accomplissez quelque chose de précis (gagner des pièces, finir un niveau…), puis refaites-en une. Au moins 2 captures, idéalement 3–5.</p>
+    <div class="row" style="margin:10px 0">
+      <span class="btn pri file fix"><span class="l-en">＋ Add a capture</span><span class="l-fr">＋ Ajouter une capture</span><input type="file" id="addCap" multiple></span>
+      <span class="mute small"><span class="l-en">save files or a .zip (JKSV)</span><span class="l-fr">fichiers de la save ou .zip (JKSV)</span></span>
+      <button class="btn sm ghost fix" id="clearAll"></button>
+    </div>
+    <div id="capList"></div>
+    <div id="targetBox" style="display:none">
+      <label><span class="l-en">File to analyse</span><span class="l-fr">Fichier à analyser</span></label>
+      <select id="targetSel"></select>
+    </div>
+    <details id="keyBox" style="margin-top:10px">
+      <summary class="small"><span class="l-en">Encrypted saves: THEATRHYTHM FINAL BAR LINE password</span><span class="l-fr">Saves chiffrées : mot de passe THEATRHYTHM FINAL BAR LINE</span></summary>
+      <p class="mute small l-en">backup.inf / musicBackup.inf / proficaBackup.inf are AES-encrypted. The password is a text of the game's own files (global-metadata.dat) and is not shipped with the Save Lab: paste it here. It stays in this browser (localStorage) and is never sent anywhere.</p>
+      <p class="mute small l-fr">backup.inf / musicBackup.inf / proficaBackup.inf sont chiffrés en AES. Le mot de passe est un texte des fichiers du jeu (global-metadata.dat), non fourni avec le Save Lab : collez-le ici. Il reste dans ce navigateur (localStorage) et n'est envoyé nulle part.</p>
+      <div class="row"><input id="thKey" type="password" autocomplete="off" spellcheck="false" style="flex:1"><button class="btn sm fix" id="thKeySave"><span class="l-en">Save and reload</span><span class="l-fr">Enregistrer et recharger</span></button></div>
+      <p class="mute small l-en">Don't have it? Give the game's <b>global-metadata.dat</b> (romfs <code>Data/Managed/Metadata/</code>, e.g. dumped with nxdumptool) with a THEATRHYTHM capture loaded above: the password is found in it, saved here, and you can download <code>theatrhythm.txt</code> for <code>sdmc:/switch/TrophyNX/keys/</code>.</p>
+      <p class="mute small l-fr">Vous ne l'avez pas ? Donnez le <b>global-metadata.dat</b> du jeu (romfs <code>Data/Managed/Metadata/</code>, extrait par ex. avec nxdumptool) avec une capture THEATRHYTHM chargée ci-dessus : le mot de passe y est retrouvé, enregistré ici, et vous pouvez télécharger <code>theatrhythm.txt</code> pour <code>sdmc:/switch/TrophyNX/keys/</code>.</p>
+      <div class="row"><span class="btn sm file fix"><span class="l-en">Find it in global-metadata.dat</span><span class="l-fr">Le trouver dans global-metadata.dat</span><input type="file" id="thMeta"></span><span class="mute small" id="thMetaOut"></span></div>
+    </details>
+    <details id="es3Box" style="margin-top:6px">
+      <summary class="small"><span class="l-en">Encrypted saves: Unity “Easy Save 3” games (Heavenly Bodies…)</span><span class="l-fr">Saves chiffrées : jeux Unity « Easy Save 3 » (Heavenly Bodies…)</span></summary>
+      <p class="mute small l-en"><b>Usually nothing to do:</b> TrophyNX reads the password from the installed game by itself. Use this only if the game page (X) says the password file is missing.</p>
+      <p class="mute small l-fr"><b>En général rien à faire :</b> TrophyNX lit le mot de passe dans le jeu installé tout seul. Ne servez-vous de ceci que si la page du jeu (X) dit que le fichier de mot de passe manque.</p>
+      <ol class="small l-en"><li>Load a capture of the game above (e.g. its <code>slot_0</code>).</li><li>Give the game's <b>resources.assets</b> (romfs <code>Data/</code>, dumped with nxdumptool).</li><li>Download the key file and copy it to <code>sdmc:/switch/TrophyNX/keys/</code>.</li></ol>
+      <ol class="small l-fr"><li>Chargez une capture du jeu ci-dessus (par ex. son <code>slot_0</code>).</li><li>Donnez le <b>resources.assets</b> du jeu (romfs <code>Data/</code>, extrait avec nxdumptool).</li><li>Téléchargez le fichier de clé et copiez-le dans <code>sdmc:/switch/TrophyNX/keys/</code>.</li></ol>
+      <div class="row"><span class="btn sm file fix"><span class="l-en">Find it in resources.assets</span><span class="l-fr">Le trouver dans resources.assets</span><input type="file" id="es3Asset"></span><span class="mute small" id="es3Out"></span></div>
+      <p class="mute small l-en">The password stays in this browser (localStorage) and is never sent anywhere.</p>
+      <p class="mute small l-fr">Le mot de passe reste dans ce navigateur (localStorage) et n'est envoyé nulle part.</p>
+    </details>
+  </div>
+
+  <div class="card">
+    <details class="l-en">
+      <summary>How to get captures (no PC needed)</summary>
+      <p class="small"><b>Easiest (TrophyNX 0.10+)</b>: in TrophyNX, select the game, <b>ZR</b> then <b>A</b> to record it. Each time you close the game (HOME, X) its save is copied. Then <b>ZR → Y</b> (<i>Share over Wi-Fi</i>) and open the address shown on the Switch: this page opens with a “From your Switch” panel. Otherwise, with JKSV:</p>
+      <ol class="small">
+        <li><b>On the Switch</b>: open <b>JKSV</b>, pick the game → your profile → <i>New backup</i>. Give it a meaningful name (e.g. <code>before-boss</code>). JKSV writes it to <code>sdmc:/JKSV/&lt;game&gt;/</code>.</li>
+        <li><b>To your phone or PC</b>, any of:
+          <ul>
+            <li><b>ftpd</b> (homebrew) on the Switch + an FTP client (many file manager apps support FTP): copy the capture's folder.</li>
+            <li>JKSV's <b>Google Drive / WebDAV upload</b>, if you set it up.</li>
+            <li>The SD card in a card reader (USB‑C readers work with phones).</li>
+          </ul></li>
+        <li>Here: <i>Add a capture</i> and select <b>all the files</b> of the folder (or the JKSV .zip). Repeat for each capture, in chronological order.</li>
+        <li><b>Fastest</b>: a capture of a <b>new game</b> + a downloaded <b>100% save</b> (GBAtemp's “Switch Save site / 100% Completed Saves” thread, etc.), then “⚡ Generate achievements” in tab 3: every collection and counter comes out at once. Add one or two in-between captures of your own game to confirm.</li>
+        <li>Tip: take two captures with <b>nothing done</b> in between and tick “control” on the second one. Whatever still changes (clock, position…) is set aside as noise.</li>
+      </ol>
+      <p class="small mute">Nothing is uploaded: your files stay in your browser.</p>
+    </details>
+    <details class="l-fr">
+      <summary>Comment récupérer les captures sans PC</summary>
+      <p class="small"><b>Le plus simple (TrophyNX 0.10+)</b> : dans TrophyNX, choisissez le jeu, <b>ZR</b> puis <b>A</b> pour l'enregistrer. À chaque fermeture du jeu (HOME, X), sa save est copiée. Ensuite <b>ZR → Y</b> (<i>Share over Wi-Fi</i>) et ouvrez l'adresse affichée sur la Switch : cette page s'ouvre avec un panneau « Depuis votre Switch ». Sinon, avec JKSV :</p>
+      <ol class="small">
+        <li><b>Sur la Switch</b> : ouvrez <b>JKSV</b>, choisissez le jeu → votre profil → <i>Nouvelle sauvegarde</i>. Donnez un nom parlant (ex. <code>avant-boss</code>). JKSV l'écrit dans <code>sdmc:/JKSV/&lt;jeu&gt;/</code>.</li>
+        <li><b>Vers le téléphone</b>, au choix :
+          <ul>
+            <li><b>ftpd</b> (homebrew) sur la Switch + une appli FTP sur le téléphone (ex. une appli de gestion de fichiers qui gère le FTP) : copiez le dossier de la capture.</li>
+            <li>Le <b>téléversement Google Drive / WebDAV</b> de JKSV, si vous l'avez configuré.</li>
+            <li>La carte SD dans un lecteur USB‑C branché au téléphone.</li>
+          </ul></li>
+        <li>Ici : <i>Ajouter une capture</i> et sélectionnez <b>tous les fichiers</b> du dossier (ou le .zip JKSV). Répétez pour chaque capture, dans l'ordre chronologique.</li>
+        <li><b>Le plus rapide</b> : une capture d'une <b>partie neuve</b> + une <b>save 100 %</b> téléchargée (fil « Switch Save site / 100% Completed Saves » de GBAtemp, etc.), puis « ⚡ Générer les succès » dans l'onglet 3 : toutes les collections et compteurs ressortent d'un coup. Ajoutez une ou deux captures intermédiaires de votre propre partie pour confirmer.</li>
+        <li>Astuce : faites deux captures <b>sans rien faire</b> entre les deux et cochez « contrôle » sur la seconde. Tout ce qui change quand même (horloge, position…) sera écarté comme bruit.</li>
+      </ol>
+      <p class="small mute">Rien n'est envoyé sur Internet : les fichiers restent dans votre navigateur.</p>
+    </details>
+  </div>
+</section>
+
+<!-- 2. STRUCTURE -->
+<section id="s-struct"><div id="structOut"></div></section>
+
+<!-- 3. DIFF -->
+<section id="s-diff">
+  <div class="card">
+    <h2><span class="l-en">What changed between captures</span><span class="l-fr">Ce qui a changé entre les captures</span></h2>
+    <p class="mute small l-en">Each value is classified automatically: flag going from 0 to 1, counter that only goes up, bit field filling up… The best achievement candidates are at the top.</p>
+    <p class="mute small l-fr">Classe automatiquement chaque valeur : drapeau qui passe de 0 à 1, compteur qui ne fait que monter, champ de bits qui se remplit… Les meilleurs candidats pour des succès sont en haut.</p>
+    <div class="row"><button class="btn pri fix" id="runDiff"><span class="l-en">Compare</span><span class="l-fr">Comparer</span></button><button class="btn fix" id="autoGen"><span class="l-en">⚡ Generate achievements</span><span class="l-fr">⚡ Générer les succès</span></button><label class="fix" style="margin:0"><input type="checkbox" id="showNoise"><span class="l-en">show noise</span><span class="l-fr">montrer le bruit</span></label></div>
+    <div class="chips" id="diffFilter">
+      <span class="chip on" data-f="all"><span class="l-en">All</span><span class="l-fr">Tout</span></span><span class="chip" data-f="flag"><span class="l-en">Flags</span><span class="l-fr">Drapeaux</span></span><span class="chip" data-f="counter"><span class="l-en">Counters</span><span class="l-fr">Compteurs</span></span>
+      <span class="chip" data-f="bits">Bits</span><span class="chip" data-f="float"><span class="l-en">Floats</span><span class="l-fr">Flottants</span></span><span class="chip" data-f="new"><span class="l-en">New</span><span class="l-fr">Nouveaux</span></span><span class="chip" data-f="other"><span class="l-en">Other</span><span class="l-fr">Autres</span></span>
+    </div>
+    <div id="diffSummary"></div>
+  </div>
+  <div class="card" id="diffList" style="display:none"></div>
+</section>
+
+<!-- 4. VALUE -->
+<section id="s-value">
+  <div class="card">
+    <h2><span class="l-en">Find a known value</span><span class="l-fr">Chercher une valeur connue</span></h2>
+    <p class="mute small l-en">Know a number shown in the game (coins, rupees, wins…)? Write it down for each capture: the tool finds where it is stored. Leave it empty if you don't know it.</p>
+    <p class="mute small l-fr">Vous connaissez un chiffre affiché dans le jeu (pièces, rubis, victoires…) ? Notez-le pour chaque capture : l'outil trouve où il est stocké. Laissez vide si vous ne le connaissez pas.</p>
+    <div id="valInputs"></div>
+    <div class="row">
+      <div><label>Type</label><select id="valType"><option value="auto" data-fr="Automatique">Automatic</option><option value="u8" data-fr="Entier 1 octet">1-byte integer</option><option value="u16" data-fr="Entier 2 octets">2-byte integer</option><option value="u32" data-fr="Entier 4 octets">4-byte integer</option><option value="f32" data-fr="Flottant">Float</option></select></div>
+      <label class="fix" style="margin-top:24px"><input type="checkbox" id="valUnaligned"><span class="l-en">unaligned offsets</span><span class="l-fr">offsets non alignés</span></label>
+    </div>
+    <p><button class="btn pri" id="runVal"><span class="l-en">Search</span><span class="l-fr">Chercher</span></button></p>
+    <div id="valSummary"></div>
+  </div>
+  <div class="card" id="valList" style="display:none"></div>
+</section>
+
+<!-- 5. ACHIEVEMENTS -->
+<section id="s-ach">
+  <div class="card">
+    <h2><span class="l-en">Game definition</span><span class="l-fr">Définition du jeu</span></h2>
+    <div class="row">
+      <div><label><span class="l-en">Reader (format read by the app)</span><span class="l-fr">Lecteur (format lu par l'app)</span></label><select id="dReader">
+        <option value="" data-fr="aucun (statistiques de jeu seulement)">none (play statistics only)</option><option value="binary_le" data-fr="binary_le — offsets fixes">binary_le — fixed offsets</option>
+        <option value="byml" data-fr="byml — arbre BYML par chemins (Mario Odyssey…)">byml — BYML tree by paths (Mario Odyssey…)</option><option value="json" data-fr="json — texte JSON par chemins (Hollow Knight, jeux Unity…)">json — JSON text by paths (Hollow Knight, Unity games…)</option><option value="gvas" data-fr="gvas — sauvegarde Unreal Engine par chemins (.sav « GVAS »)">gvas — Unreal Engine save by paths (“GVAS” .sav)</option><option value="nrbf" data-fr="nrbf — BinaryFormatter .NET par chemins (jeux Unity)">nrbf — .NET BinaryFormatter by paths (Unity games)</option><option value="sgb" data-fr="sgb — sauvegarde Supergiant (Hades)">sgb — Supergiant save (Hades)</option><option value="deltarune" data-fr="deltarune — deltarune.sav de DELTARUNE">deltarune — DELTARUNE deltarune.sav</option><option value="gamedata_hash" data-fr="gamedata_hash — table CRC32 (BotW)">gamedata_hash — CRC32 table (BotW)</option><option value="totk_progress" data-fr="totk_progress — table Murmur3 (TotK)">totk_progress — Murmur3 table (TotK)</option></select></div>
+      <div><label><span class="l-en">Expected header (magic)</span><span class="l-fr">En-tête attendu (magic)</span></label><input id="dMagic" placeholder="e.g. SUTC" data-fr-ph="ex. SUTC"></div>
+    </div>
+    <label><input type="checkbox" id="dSizeOn"><span class="l-en">Require this exact file size</span><span class="l-fr">Exiger la taille exacte du fichier</span> (<span id="dSizeVal" class="mono">—</span> <span class="l-en">bytes</span><span class="l-fr">octets</span>)</label>
+    <label><span class="l-en">Save files to read (one per line, path inside the save)</span><span class="l-fr">Fichiers de sauvegarde à lire (un par ligne, chemin dans la save)</span></label>
+    <textarea id="dFiles" placeholder="userdata.dat"></textarea>
+    <div id="fileWarn"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn fix" id="loadBuiltin"><span class="l-en">Start from the built-in achievements</span><span class="l-fr">Repartir des succès intégrés</span></button>
+      <span class="btn file fix"><span class="l-en">Import a JSON</span><span class="l-fr">Importer un JSON</span><input type="file" id="importJson" accept=".json,application/json"></span>
+      <button class="btn fix" id="addEmpty"><span class="l-en">＋ Empty achievement</span><span class="l-fr">＋ Succès vide</span></button>
+      <button class="btn fix" id="askClaude" style="display:none"></button>
+    </div>
+  </div>
+  <div class="card">
+    <h2><span class="l-en">Achievements</span><span class="l-fr">Succès</span> <span class="mute small" id="achCount"></span></h2>
+    <p class="mute small l-en">Under each achievement: its value in each capture, computed exactly like on the console (✓ = unlocked).</p>
+    <p class="mute small l-fr">Sous chaque succès : sa valeur dans chaque capture, calculée exactement comme sur la console (✓ = débloqué).</p>
+    <div id="achList"></div>
+  </div>
+  <div class="card">
+    <h2><span class="l-en">Export</span><span class="l-fr">Exporter</span></h2>
+    <div id="valid"></div>
+    <div class="row"><button class="btn pri fix" id="copyJson"><span class="l-en">Copy the JSON</span><span class="l-fr">Copier le JSON</span></button><button class="btn fix" id="dlJson"><span class="l-en">Download</span><span class="l-fr">Télécharger</span> <span id="dlName"></span></button><button class="btn fix" id="shareGh"><span class="l-en">🌐 Share with everyone</span><span class="l-fr">🌐 Partager avec tout le monde</span></button></div>
+    <p class="small mute l-en">Put the file in <code>sdmc:/switch/TrophyNX/games/</code> as <code class="fname">TITLEID.json</code>, then open the app and press Y. It replaces the built-in definition of the same game: start from the built-in achievements so you don't lose them.</p>
+    <p class="small mute l-fr">Placez le fichier dans <code>sdmc:/switch/TrophyNX/games/</code> sous le nom <code class="fname">TITLEID.json</code>, puis relancez l'app et appuyez sur Y. Il remplace la définition intégrée du même jeu : partez des succès intégrés pour ne pas les perdre.</p>
+    <pre id="jsonOut"></pre>
+  </div>
+</section>
+
+<!-- 6. PC -> SWITCH -->
+<section id="s-pc">
+  <div class="card">
+    <h2><span class="l-en">Console scan</span><span class="l-fr">Scan de la console</span></h2>
+    <p class="small mute l-en">In the Switch app, on the Overview, press <b>ZR</b>: the file <code>switch/TrophyNX/scan_bundle.json</code> holds each game's verdict and a copy of the readable saves. Import it here (or drop it into the repository's <code>samples/</code> folder for automatic drafts).</p>
+    <p class="small mute l-fr">Dans l'app Switch, sur l'Aperçu, appuyez sur <b>ZR</b> : le fichier <code>switch/TrophyNX/scan_bundle.json</code> contient le verdict de chaque jeu et une copie des sauvegardes lisibles. Importez-le ici (ou déposez-le dans <code>samples/</code> du dépôt pour les brouillons automatiques).</p>
+    <span class="btn file fix"><span class="l-en">Import scan_bundle.json</span><span class="l-fr">Importer scan_bundle.json</span><input type="file" id="pcBundle" accept=".json,application/json"></span>
+    <div id="pcBundleOut"></div>
+  </div>
+  <div class="card">
+    <h2><span class="l-en">Steam achievements → rules</span><span class="l-fr">Succès Steam → règles</span></h2>
+    <p class="small mute l-en">Matches the names of Steam achievements with the fields of the save (last capture; the first one serves as the “new game” if there are several). No AI; your saves never leave your device (only public Steam lists are downloaded from the website, when you ask). <b>Sure</b> = names match and the value is reached in the capture; <b>check</b> = look at the candidates.</p>
+    <p class="small mute l-fr">Rapproche les noms des succès Steam des champs de la sauvegarde (dernière capture ; la première sert de « partie neuve » s'il y en a plusieurs). Aucune IA ; vos sauvegardes ne quittent jamais votre appareil (seules les listes Steam publiques sont téléchargées depuis le site, à la demande). <b>Sûr</b> = noms concordants et valeur atteinte dans la capture ; <b>à vérifier</b> = regardez les candidats.</p>
+    <div class="row"><div><label><span class="l-en">Steam list</span><span class="l-fr">Liste Steam</span></label><select id="pcSteam"></select></div></div>
+    <div class="row"><span class="btn file fix"><span class="l-en">Import a Steam list (.json)</span><span class="l-fr">Importer une liste Steam (.json)</span><input type="file" id="pcSteamFile" accept=".json,application/json"></span><button class="btn pri fix" id="pcRun"><span class="l-en">Generate drafts</span><span class="l-fr">Générer les brouillons</span></button></div>
+    <div id="pcOut"></div>
+  </div>
+  <div class="card">
+    <h2><span class="l-en">PC → Switch catalogue</span><span class="l-fr">Catalogue PC → Switch</span></h2>
+    <p class="small mute"><span class="l-en">Find a game, then <b>Use this list</b> to load its Steam achievements into “Steam achievements → rules” above.</span><span class="l-fr">Cherchez un jeu, puis <b>Utiliser cette liste</b> pour charger ses succès Steam dans « Succès Steam → règles » ci-dessus.</span></p>
+    <p class="small mute" id="pcCatInfo"></p>
+    <input id="pcCatQ" placeholder="Search a game…" data-fr-ph="Rechercher un jeu…">
+    <div id="pcCat"></div>
+  </div>
+</section>
+</main>
+
+<div class="selbar" id="selbar"><div class="in">
+  <b id="selN">0</b><span class="mute"><span class="l-en">selected</span><span class="l-fr">sélectionné(s)</span></span>
+  <button class="btn sm pri" id="selCount"><span class="l-en">“Count” achievement</span><span class="l-fr">Succès « compter »</span></button>
+  <button class="btn sm" id="selSum"><span class="l-en">“Sum”</span><span class="l-fr">« somme »</span></button>
+  <button class="btn sm" id="selExtend"><span class="l-en">Extend the series</span><span class="l-fr">Étendre la série</span></button>
+  <button class="btn sm ghost" id="selClear">✕</button>
+</div></div>
+<div class="dlg" id="dlg"><div class="box" id="dlgBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/*FORMATS*/
+</script>
+<script>
+/*ENGINE*/
+</script>
+<script>
+const BUILTIN = /*BUILTINS*/;
+const PCDATA = /*PCDATA*/;
+</script>
+<script>
+/*PC2SWITCH*/
+</script>
+<script>
+(() => {
+'use strict';
+const E = SaveLab;
+// save passwords typed by the user (never bundled): set before anything is parsed
+const TH_KEY = 'savelab-key-theatrhythm';
+(() => { let k = ''; try { k = localStorage.getItem(TH_KEY) || ''; } catch (e) { } SaveFormats.setPassword('theatrhythm', k); })();
+const ES3_KEY = 'savelab-key-es3';
+(() => { let k = ''; try { k = localStorage.getItem(ES3_KEY) || ''; } catch (e) { } SaveFormats.setPassword('es3', k); })();
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (v) => v === undefined || v === null ? '∅' : typeof v === 'number' && !Number.isInteger(v) ? String(+v.toFixed(3)) : String(v);
+const fmtBytes = (n) => n < 1024 ? n + T(' B', ' o') : n < 1048576 ? (n / 1024).toFixed(1) + T(' KB', ' Ko') : (n / 1048576).toFixed(2) + T(' MB', ' Mo');
+const LOC = T('en-US', 'fr-FR');
+// static texts: French options / placeholders, language switch
+if (SL_LANG === 'fr') { $$('[data-fr]').forEach(el => { el.textContent = el.dataset.fr; }); $$('[data-fr-ph]').forEach(el => { el.placeholder = el.dataset.frPh; }); }
+$('#langBtn').textContent = SL_LANG === 'fr' ? 'EN' : 'FR';
+try { if (localStorage.getItem(TH_KEY)) $('#thKey').placeholder = T('(saved)', '(enregistré)'); } catch (e) { }
+$('#thMeta').addEventListener('change', async (ev) => {
+  const f = ev.target.files[0];
+  ev.target.value = '';
+  if (!f) return;
+  const out = $('#thMetaOut');
+  const save = S.caps.flatMap(c => c.files).find(x => SaveFormats.isTheatrhythm(x.data, x.path));
+  if (!save) { out.textContent = T('Load a THEATRHYTHM capture first (backup.inf…).', 'Chargez d\'abord une capture THEATRHYTHM (backup.inf…).'); return; }
+  try {
+    const meta = new Uint8Array(await f.arrayBuffer());
+    const r = await SaveFormats.theatrhythmFindPassword(meta, save.data, (d, n) => { out.textContent = T('Searching… ', 'Recherche… ') + Math.round(100 * d / n) + ' %'; });
+    if (!r) { out.textContent = T('No string of this file decrypts the save (other game or version?).', 'Aucun texte de ce fichier ne déchiffre la sauvegarde (autre jeu ou version ?).'); return; }
+    try { localStorage.setItem(TH_KEY, r.password); } catch (e) { }
+    SaveFormats.setPassword('theatrhythm', r.password);
+    out.innerHTML = esc(T('Found (string #', 'Trouvé (texte n°') + r.index + T('), saved in this browser. ', '), enregistré dans ce navigateur. ')) + '<a href="#" id="thKeyDl">' + esc(T('Download theatrhythm.txt', 'Télécharger theatrhythm.txt')) + '</a> · <a href="#" id="thKeyReload">' + esc(T('Reload to decode', 'Recharger pour décoder')) + '</a>';
+    $('#thKeyDl').addEventListener('click', (e) => {
+      e.preventDefault();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([r.password], { type: 'text/plain' }));
+      a.download = 'theatrhythm.txt';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    });
+    $('#thKeyReload').addEventListener('click', (e) => { e.preventDefault(); location.reload(); });
+  } catch (e) { out.textContent = T('Error: ', 'Erreur : ') + e.message; }
+});
+$('#es3Asset').addEventListener('change', async (ev) => {
+  const f = ev.target.files[0];
+  ev.target.value = '';
+  if (!f) return;
+  const out = $('#es3Out');
+  // ES3 encrypted files: 16-byte IV + whole AES blocks, random-looking
+  const saves = S.caps.flatMap(c => c.files).filter(x => x.data.length >= 32 && (x.data.length - 16) % 16 === 0);
+  if (!saves.length) { out.textContent = T('Load a capture of the game first (slot_0…).', 'Chargez d\'abord une capture du jeu (slot_0…).'); return; }
+  out.textContent = T('Searching…', 'Recherche…');
+  await new Promise(r => setTimeout(r, 30));
+  try {
+    const asset = new Uint8Array(await f.arrayBuffer());
+    let r = null;
+    for (const s of saves) { r = SaveFormats.es3FindPassword(asset, s.data); if (r) break; }
+    if (!r) { out.textContent = T('No Easy Save 3 password in this file decrypts the save (other game, or not resources.assets?).', 'Aucun mot de passe Easy Save 3 de ce fichier ne déchiffre la sauvegarde (autre jeu, ou pas resources.assets ?).'); return; }
+    try { localStorage.setItem(ES3_KEY, r.password); } catch (e) { }
+    SaveFormats.setPassword('es3', r.password);
+    // file name expected by the game's built-in list ("key_file"), else a generic one
+    const tid = (S.game.title_id || '').toUpperCase();
+    const def = Object.values(BUILTIN).find(d => d.reader === 'es3' && (!tid || d.title_id.toUpperCase() === tid));
+    const name = (def && def.key_file) || 'es3.txt';
+    out.innerHTML = esc(T('Found, saved in this browser. ', 'Trouvé, enregistré dans ce navigateur. ')) + '<a href="#" id="es3Dl">' + esc(T('Download ', 'Télécharger ') + name) + '</a> · <a href="#" id="es3Reload">' + esc(T('Reload to decode', 'Recharger pour décoder')) + '</a>';
+    $('#es3Dl').addEventListener('click', (e) => {
+      e.preventDefault();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([r.password], { type: 'text/plain' }));
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    });
+    $('#es3Reload').addEventListener('click', (e) => { e.preventDefault(); location.reload(); });
+  } catch (e) { out.textContent = T('Error: ', 'Erreur : ') + e.message; }
+});
+// ---------------------------------------------------------------- 🔑 save passwords (standalone tab)
+// Games whose definition names a "key_file": the game file holding the password, and how to spot their saves.
+const KEY_KINDS = {
+  es3: { file: 'resources.assets', romfs: 'Data/resources.assets', store: ES3_KEY,
+    isSave: (x) => x.data.length >= 32 && (x.data.length - 16) % 16 === 0,
+    find: async (asset, save) => SaveFormats.es3FindPassword(asset, save.data) },
+  theatrhythm: { file: 'global-metadata.dat', romfs: 'Data/Managed/Metadata/global-metadata.dat', store: TH_KEY,
+    isSave: (x) => SaveFormats.isTheatrhythm(x.data, x.path),
+    find: async (asset, save, prog) => SaveFormats.theatrhythmFindPassword(asset, save.data, prog) },
+};
+const KEY_GAMES = Object.values(BUILTIN).filter(d => d.key_file && KEY_KINDS[d.reader]).sort((a, b) => a.name.localeCompare(b.name));
+const KY = { asset: null, saves: [] };
+$('#kyGame').innerHTML = KEY_GAMES.map(d => `<option value="${esc(d.title_id)}">${esc(d.name)}</option>`).join('');
+const kyDef = () => KEY_GAMES.find(d => d.title_id === $('#kyGame').value) || KEY_GAMES[0];
+function kyNeed() {
+  const d = kyDef(); if (!d) return;
+  const k = KEY_KINDS[d.reader];
+  $('#kyNeed').innerHTML = T('Game file: ', 'Fichier du jeu : ') + `<b>${esc(k.file)}</b> ` + T('(in the game\'s RomFS: ', '(dans la RomFS du jeu : ') + `<code>${esc(k.romfs)}</code>)` +
+    '<br>' + T('Key file it makes: ', 'Fichier de clé créé : ') + `<code>sdmc:/switch/TrophyNX/keys/${esc(d.key_file)}</code>` +
+    '<br>' + T('Save files: ', 'Fichiers de save : ') + (d.save_files || []).map(f => `<code>${esc(f)}</code>`).join(', ');
+}
+$('#kyGame').addEventListener('change', kyNeed);
+kyNeed();
+function kyDownload(name, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+function kyDone(d, pw) {
+  const k = KEY_KINDS[d.reader];
+  try { localStorage.setItem(k.store, pw); } catch (e) { }
+  SaveFormats.setPassword(d.reader, pw);
+  kyDownload(d.key_file, pw);
+  $('#kyOut').innerHTML = `<div class="note ok"><b>${esc(T('Found! ', 'Trouvé ! '))}</b>` + esc(T('Your browser downloaded ', 'Votre navigateur a téléchargé ')) + `<code>${esc(d.key_file)}</code> (<a href="#" id="kyAgain">${esc(T('download again', 'retélécharger'))}</a>).` +
+    '<ol class="small" style="margin:6px 0 0">' +
+    `<li>${T('Copy it to your SD card, in the folder', 'Copiez-le sur votre carte SD, dans le dossier')} <code>switch/TrophyNX/keys/</code> ${T('(create <code>keys</code> if it is missing). Keep the name', '(créez <code>keys</code> s\'il manque). Gardez le nom')} <code>${esc(d.key_file)}</code>.</li>` +
+    `<li>${T('Open TrophyNX once: the game\'s achievements are read from its save. From then on they unlock live, while you play.', 'Ouvrez TrophyNX une fois : les succès du jeu sont lus dans sa save. Ensuite ils se débloquent en direct, pendant que vous jouez.')}</li>` +
+    `<li>${T('Never share this file: it comes from your copy of the game.', 'Ne partagez pas ce fichier : il vient de votre copie du jeu.')}</li></ol></div>`;
+  $('#kyAgain').addEventListener('click', (e) => { e.preventDefault(); kyDownload(d.key_file, pw); });
+}
+$('#kyAsset').addEventListener('change', async (ev) => {
+  const f = ev.target.files[0]; ev.target.value = '';
+  if (!f) return;
+  KY.asset = new Uint8Array(await f.arrayBuffer());
+  // global-metadata.dat starts with its magic (AF 1B B1 FA): switch to a THEATRHYTHM-type game, or away from one
+  const a = KY.asset, isMeta = a.length > 4 && a[0] === 0xAF && a[1] === 0x1B && a[2] === 0xB1 && a[3] === 0xFA;
+  if (isMeta !== (kyDef().reader === 'theatrhythm')) {
+    const g = KEY_GAMES.find(d => (d.reader === 'theatrhythm') === isMeta);
+    if (g) { $('#kyGame').value = g.title_id; kyNeed(); }
+  }
+  $('#kyAssetInfo').textContent = f.name + ' · ' + fmtBytes(a.length);
+});
+$('#kySave').addEventListener('change', async (ev) => {
+  const list = [...ev.target.files]; ev.target.value = '';
+  const files = [];
+  try {
+    for (const f of list) {
+      const data = new Uint8Array(await f.arrayBuffer());
+      if (/\.zip$/i.test(f.name) && data[0] === 0x50 && data[1] === 0x4b) files.push(...await E.unzip(data));
+      else files.push({ path: f.name, data });
+    }
+  } catch (e) { $('#kySaveInfo').textContent = T('Error: ', 'Erreur : ') + e.message; return; }
+  KY.saves = files;
+  $('#kySaveInfo').textContent = files.length === 1 ? files[0].path + ' · ' + fmtBytes(files[0].data.length) : files.length + T(' files', ' fichiers');
+});
+$('#kyRun').addEventListener('click', async () => {
+  const d = kyDef(), out = $('#kyOut');
+  if (!d) return;
+  const k = KEY_KINDS[d.reader];
+  const note = (cls, text) => { out.innerHTML = `<div class="note ${cls}">${esc(text)}</div>`; };
+  if (!KY.asset) { note('bad', T('Choose the game file first (step 2).', 'Choisissez d\'abord le fichier du jeu (étape 2).')); return; }
+  const saves = KY.saves.filter(k.isSave);
+  if (!saves.length) { note('bad', T('Choose a save of this game (step 3): none of the files given is one.', 'Choisissez une save de ce jeu (étape 3) : aucun des fichiers donnés n\'en est une.')); return; }
+  note('small', T('Searching…', 'Recherche…'));
+  await new Promise(r => setTimeout(r, 30));
+  try {
+    let r = null;
+    for (const s of saves) {
+      r = await k.find(KY.asset, s, (n, t) => note('small', T('Searching… ', 'Recherche… ') + Math.round(100 * n / t) + ' %'));
+      if (r) break;
+    }
+    if (r) kyDone(d, r.password);
+    else note('bad', T('No password in this file opens the save. Check that it is ', 'Aucun mot de passe de ce fichier n\'ouvre la save. Vérifiez que c\'est ') + k.file + T(' of this same game.', ' de ce même jeu.'));
+  } catch (e) { note('bad', T('Error: ', 'Erreur : ') + e.message); }
+});
+$('#kyTypedDl').addEventListener('click', () => { const v = $('#kyTyped').value.trim(); if (v) kyDone(kyDef(), v); });
+// imp3r1us.github.io/TrophyNX/#key opens this tab directly (the link TrophyNX shows)
+if (/^#key/i.test(location.hash)) setTimeout(() => showTab('key'), 0);
+$('#thKeySave').addEventListener('click', () => { try { const v = $('#thKey').value.trim(); if (v) localStorage.setItem(TH_KEY, v); else localStorage.removeItem(TH_KEY); } catch (e) { } location.reload(); });
+$('#langBtn').addEventListener('click', () => { try { localStorage.setItem('savelab-lang', SL_LANG === 'fr' ? 'en' : 'fr'); } catch (e) { } location.reload(); });
+$('#clearAll').textContent = T('Clear all', 'Tout effacer');
+$('#askClaude').textContent = T('✦ Claude suggestions', '✦ Suggestions de Claude');
+$('#structOut').innerHTML = '<div class="card empty">' + T('Add a capture to see its structure.', 'Ajoutez une capture pour voir sa structure.') + '</div>';
+let toastT;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+
+// ---------------------------------------------------------------- state
+const S = {
+  game: { title_id: '', name: '' },
+  caps: [],          // {id, label, control, files:[{path,data}]}
+  target: '',
+  def: null,         // game definition being edited
+  dict: new Map(),   // hash -> {name, algo}
+  diff: null, diffFilter: 'all', diffShown: 150,
+  val: null,
+  sel: new Map(),    // key -> candidate
+};
+let nextId = 1;
+
+// ---------------------------------------------------------------- persistence (IndexedDB, best effort)
+const DB = {
+  db: null,
+  async open() {
+    try {
+      this.db = await new Promise((res, rej) => { const r = indexedDB.open('savelab', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    } catch (e) { this.db = null; }
+  },
+  async get(k) { if (!this.db) return null; try { return await new Promise((res, rej) => { const r = this.db.transaction('kv').objectStore('kv').get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); } catch (e) { return null; } },
+  async put(k, v) { if (!this.db) return; try { await new Promise((res, rej) => { const t = this.db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); } catch (e) { } },
+};
+let saveT;
+function persist() {
+  clearTimeout(saveT);
+  saveT = setTimeout(() => DB.put('session', { game: S.game, caps: S.caps, target: S.target, def: S.def, dict: [...S.dict] }), 500);
+}
+
+// ---------------------------------------------------------------- tabs
+$('#tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  showTab(b.dataset.t);
+});
+function showTab(t) {
+  $$('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
+  $$('main section').forEach(x => x.classList.toggle('on', x.id === 's-' + t));
+  if (t === 'struct') renderStruct();
+  if (t === 'value') renderValInputs();
+  if (t === 'ach') renderAch();
+  if (t === 'pc') renderPc();
+  updateSelbar();
+  window.scrollTo(0, 0);
+}
+
+// ---------------------------------------------------------------- game
+const GAMES = Object.values(BUILTIN).sort((a, b) => a.name.localeCompare(b.name));
+function renderGameSel() {
+  const sel = $('#gameSel');
+  sel.innerHTML = '<option value="">' + T('— Choose a game —', '— Choisir un jeu —') + '</option>' + GAMES.map(g => `<option value="${g.title_id}">${esc(g.name)}${g.reader ? T(' · save read', ' · save lue') : ''}</option>`).join('') + '<option value="other">' + T('Other game (Title ID)…', 'Autre jeu (Title ID)…') + '</option>';
+  const known = BUILTIN[S.game.title_id];
+  sel.value = known ? S.game.title_id : (S.game.title_id || S.game.custom ? 'other' : '');
+  $('#gameCustom').style.display = sel.value === 'other' ? '' : 'none';
+  $('#tid').value = S.game.title_id; $('#gname').value = S.game.name;
+  $('#hdrGame').textContent = S.game.name ? S.game.name + ' · ' + S.game.title_id : T('no game chosen', 'aucun jeu choisi');
+}
+$('#gameSel').addEventListener('change', (e) => {
+  const v = e.target.value;
+  if (v === 'other') { S.game = { title_id: '', name: '', custom: true }; }
+  else if (v) { S.game = { title_id: v, name: BUILTIN[v].name }; }
+  else S.game = { title_id: '', name: '' };
+  S.def = null;
+  renderGameSel(); persist();
+});
+['#tid', '#gname'].forEach(s => $(s).addEventListener('input', () => {
+  S.game = { title_id: $('#tid').value.toUpperCase().replace(/[^0-9A-F]/g, ''), name: $('#gname').value, custom: true };
+  if (S.def) { S.def.title_id = S.game.title_id; S.def.name = S.game.name; }
+  $('#hdrGame').textContent = S.game.name ? S.game.name + ' · ' + S.game.title_id : T('no game chosen', 'aucun jeu choisi');
+  persist();
+}));
+
+// ---------------------------------------------------------------- captures
+$('#addCap').addEventListener('change', async (e) => {
+  const list = [...e.target.files];
+  e.target.value = '';
+  if (!list.length) return;
+  try {
+    let files = [];
+    for (const f of list) {
+      const data = new Uint8Array(await f.arrayBuffer());
+      if (/\.zip$/i.test(f.name) && data[0] === 0x50 && data[1] === 0x4b) files.push(...E.stripCommonPrefix(await E.unzip(data)));
+      else files.push({ path: f.webkitRelativePath || f.name, data });
+    }
+    if (list.length > 1 || files.some(f => f.path.includes('/'))) files = files.length > 1 ? E.stripCommonPrefix(files) : files;
+    files = files.filter(f => !/(^|\/)\.|\.DS_Store$/.test(f.path));
+    if (!files.length) { toast(T('No file in this selection', 'Aucun fichier dans cette sélection')); return; }
+    S.caps.push({ id: nextId++, label: 'Capture ' + (S.caps.length + 1), control: false, files });
+    autoTarget();
+    S.diff = null; S.val = null;
+    renderCaps(); persist();
+    toast(files.length + T(' file(s) added', ' fichier(s) ajouté(s)'));
+  } catch (err) { toast(T('Error: ', 'Erreur : ') + err.message); }
+});
+function commonPaths() {
+  if (!S.caps.length) return [];
+  let paths = S.caps[0].files.map(f => f.path);
+  for (const c of S.caps.slice(1)) { const s = new Set(c.files.map(f => f.path)); paths = paths.filter(p => s.has(p)); }
+  return paths;
+}
+function autoTarget() {
+  const paths = commonPaths();
+  if (paths.includes(S.target)) return;
+  const last = S.caps[S.caps.length - 1];
+  let best = null, bestScore = -1;
+  for (const p of paths.length ? paths : last.files.map(f => f.path)) {
+    const f = last.files.find(x => x.path === p); if (!f) continue;
+    const id = E.identify(f.data.subarray(0, Math.min(f.data.length, 65536)));
+    const score = (id.known ? 1e12 : 0) + f.data.length;
+    if (score > bestScore) { bestScore = score; best = p; }
+  }
+  S.target = best || '';
+}
+// The analysed file of a capture: same path as S.target; a capture made of a single file always
+// counts (captures are often renamed, e.g. "Cascade_5_moons.bin"); else same base name.
+function targetFile(cap) {
+  if (!cap) return null;
+  let f = cap.files.find(x => x.path === S.target);
+  if (!f && cap.files.length === 1) f = cap.files[0];
+  if (!f && S.target) { const base = S.target.split('/').pop(); f = cap.files.find(x => x.path.split('/').pop() === base); }
+  return f || null;
+}
+function targetData(cap) { const f = targetFile(cap); return f ? f.data : null; }
+function renderCaps() {
+  const box = $('#capList');
+  if (!S.caps.length) { box.innerHTML = '<div class="empty">' + T('No capture yet.', 'Aucune capture pour l\'instant.') + '</div>'; $('#targetBox').style.display = 'none'; return; }
+  box.innerHTML = S.caps.map((c, i) => {
+    const d = targetData(c);
+    return `<div class="cap" data-id="${c.id}">
+      <div class="n">${i + 1}</div>
+      <div class="body">
+        <input type="text" class="capLabel" value="${esc(c.label)}" aria-label="${T('Capture name', 'Nom de la capture')}">
+        <div class="small mute" style="margin-top:4px">${c.files.length}${T(' file(s)', ' fichier(s)')}${d ? ' · ' + esc(targetFile(c).path) + ' ' + fmtBytes(d.length) : ' · <span style="color:var(--bad)">' + T('analysed file missing', 'fichier analysé absent') + '</span>'}</div>
+        ${i ? `<label style="margin:6px 0 0"><input type="checkbox" class="capCtl" ${c.control ? 'checked' : ''}>${T('control (nothing done in game since the previous one)', 'contrôle (rien fait en jeu depuis la précédente)')}</label>` : ''}
+      </div>
+      <div class="fix" style="display:flex;flex-direction:column;gap:4px">
+        <button class="btn sm capUp" ${i ? '' : 'disabled'} aria-label="${T('Move up', 'Monter')}">↑</button>
+        <button class="btn sm capDel" aria-label="${T('Delete', 'Supprimer')}">✕</button>
+      </div></div>`;
+  }).join('');
+  const paths = commonPaths();
+  const all = [...new Set(S.caps.flatMap(c => c.files.map(f => f.path)))];
+  $('#targetBox').style.display = S.caps.some(c => c.files.length > 1) ? '' : 'none';
+  $('#targetSel').innerHTML = all.map(p => `<option value="${esc(p)}" ${p === S.target ? 'selected' : ''}>${esc(p)}${paths.includes(p) ? '' : T(' (not in every capture)', ' (pas dans toutes les captures)')}</option>`).join('');
+}
+$('#capList').addEventListener('input', (e) => {
+  const c = capOf(e.target); if (!c) return;
+  if (e.target.classList.contains('capLabel')) { c.label = e.target.value; persist(); }
+});
+$('#capList').addEventListener('change', (e) => {
+  const c = capOf(e.target); if (!c) return;
+  if (e.target.classList.contains('capCtl')) { c.control = e.target.checked; S.diff = null; persist(); }
+});
+$('#capList').addEventListener('click', (e) => {
+  const c = capOf(e.target); if (!c) return;
+  const i = S.caps.indexOf(c);
+  if (e.target.closest('.capDel')) { S.caps.splice(i, 1); }
+  else if (e.target.closest('.capUp') && i > 0) { [S.caps[i - 1], S.caps[i]] = [S.caps[i], S.caps[i - 1]]; }
+  else return;
+  S.diff = null; S.val = null; autoTargetSafe(); renderCaps(); persist();
+});
+function autoTargetSafe() { if (S.caps.length) autoTarget(); else S.target = ''; }
+function capOf(el) { const d = el.closest('.cap'); return d && S.caps.find(c => c.id === +d.dataset.id); }
+$('#clearAll').addEventListener('click', () => {
+  if ($('#clearAll').dataset.arm !== '1') { $('#clearAll').dataset.arm = '1'; $('#clearAll').textContent = T('Confirm?', 'Confirmer ?'); setTimeout(() => { $('#clearAll').dataset.arm = ''; $('#clearAll').textContent = T('Clear all', 'Tout effacer'); }, 3000); return; }
+  S.caps = []; S.target = ''; S.def = null; S.diff = null; S.val = null; S.sel.clear(); S.dict.clear();
+  $('#clearAll').dataset.arm = ''; $('#clearAll').textContent = T('Clear all', 'Tout effacer');
+  renderCaps(); persist(); toast(T('Session cleared', 'Session effacée'));
+});
+$('#targetSel').addEventListener('change', (e) => { S.target = e.target.value; S.diff = null; S.val = null; renderCaps(); persist(); });
+
+// ---------------------------------------------------------------- structure
+function heatColor(e) { const t = Math.min(1, e / 8); const h = 200 - t * 200; return `hsl(${h} 70% ${18 + t * 32}%)`; }
+let identCache = null;
+function currentIdent() {
+  const last = S.caps[S.caps.length - 1]; const d = last && targetData(last);
+  if (!d) return null;
+  if (identCache && identCache.data === d) return identCache.id;
+  identCache = { data: d, id: E.identify(d, S.target) };
+  return identCache.id;
+}
+function hashTables() {
+  const id = currentIdent(); if (!id) return null;
+  if (!(id.reader === 'gamedata_hash' || id.reader === 'totk_progress' || id.hashTable)) return null;
+  const tabs = S.caps.map(c => { const d = targetData(c); return d ? E.parseHashTable(d, id.reader || 'generic', id.hashTable && id.hashTable.start) : null; });
+  return tabs.every(Boolean) ? tabs : null;
+}
+const bymlCache = new WeakMap();
+function bymlOf(data) {
+  if (!data) return null;
+  if (!bymlCache.has(data)) { let r = null; try { const d = E.parseTree(data); if (d) r = { tree: d.tree, flat: E.flattenByml(d.tree) }; } catch (e) { r = { error: e.message }; } bymlCache.set(data, r); }
+  return bymlCache.get(data);
+}
+function isByml() { const id = currentIdent(); return !!(id && E.TREE_READERS.includes(id.reader)); }
+function treeReader() { const id = currentIdent(); return id && E.TREE_READERS.includes(id.reader) ? id.reader : 'byml'; }
+function bymlAll() { const r = S.caps.map(c => bymlOf(targetData(c))); return r.every(x => x && x.tree) ? r : null; }
+function describeNode(v) {
+  if (Array.isArray(v)) {
+    const filled = v.filter(x => x !== '' && x !== null && x !== false && x !== 0).length;
+    const first = v.find(x => x !== '' && x !== null) ?? v[0];
+    return T('list of ', 'liste de ') + v.length + (filled !== v.length ? ' (' + filled + T(' filled)', ' remplis)') : '') + (first !== undefined ? T(' · e.g. ', ' · ex. ') + JSON.stringify(first).slice(0, 90) : '');
+  }
+  if (v && typeof v === 'object') return Object.keys(v).length + T(' keys: ', ' clés : ') + Object.keys(v).slice(0, 6).join(', ') + (Object.keys(v).length > 6 ? '…' : '');
+  return JSON.stringify(v);
+}
+function renderStruct() {
+  const out = $('#structOut');
+  const id = currentIdent();
+  if (!id) { out.innerHTML = '<div class="card empty">' + T('Add a capture to see its structure.', 'Ajoutez une capture pour voir sa structure.') + '</div>'; return; }
+  const tabs = hashTables();
+  const sizes = S.caps.map(c => targetData(c)).filter(Boolean).map(d => d.length);
+  const sameSize = sizes.every(s => s === sizes[0]);
+  let h = `<div class="card"><h2>${esc(S.target)}</h2><dl class="kv">
+    <dt>Format</dt><dd>${esc(id.format)}</dd>
+    <dt>${T('Size', 'Taille')}</dt><dd>${id.size.toLocaleString(LOC)} ${T('bytes', 'octets')} (${fmtBytes(id.size)})${S.caps.length > 1 ? (sameSize ? T(' · same in every capture', ' · identique dans toutes les captures') : ' · <span style="color:var(--warn)">' + T('varies between captures', 'varie selon les captures') + '</span>') : ''}</dd>
+    ${id.magicText ? `<dt>${T('Header', 'En-tête')}</dt><dd class="mono">“${esc(id.magicText)}”</dd>` : ''}
+    ${id.container ? `<dt>${T('Container', 'Conteneur')}</dt><dd>${esc(id.container)}</dd>` : ''}
+    <dt>${T('Entropy', 'Entropie')}</dt><dd>${id.entropy.toFixed(2)} ${T('bits/byte', 'bits/octet')} · ${Math.round(id.zeroRatio * 100)}${T('% zeros', ' % de zéros')}</dd>
+    <dt>${T('Suggested reader', 'Lecteur conseillé')}</dt><dd class="mono">${esc(id.reader || '—')}</dd>
+  </dl>
+  <h3>${T('Entropy map (blue = empty/structured, red = random)', 'Carte d\'entropie (bleu = vide/structuré, rouge = aléatoire)')}</h3>
+  <div class="heat">${id.blocks.map(e => `<i style="background:${heatColor(e)}"></i>`).join('')}</div>
+  ${id.notes.map(n => `<div class="note">${esc(n)}</div>`).join('')}
+  ${!sameSize && id.reader === 'binary_le' ? '<div class="note">' + T('The size changes from one capture to the next: data may shift (variable-length lists). Fixed offsets may be fragile.', 'La taille change d\'une capture à l\'autre : les données se décalent peut-être (listes de longueur variable). Les offsets fixes risquent d\'être fragiles.') + '</div>' : ''}
+  </div>`;
+  if (tabs) {
+    const keys = [...tabs[tabs.length - 1].keys()];
+    const named = keys.filter(k => S.dict.has(k)).length;
+    h += `<div class="card"><h2>${T('Hash → value table', 'Table hash → valeur')}</h2>
+      <p>${tabs[tabs.length - 1].size.toLocaleString(LOC)} ${T('entries', 'entrées')}${tabs[0].le ? '' : ' (big-endian)'} · ${named} ${T('named by the dictionary', 'nommée(s) par le dictionnaire')}.</p>
+      <h3>${T('Name dictionary', 'Dictionnaire de noms')}</h3>
+      <p class="small mute">${T('Paste possible flag names (one per line: wikis, datamines, game files…). The tool tries CRC32, Murmur3 and FNV‑1a and names the entries that match.', 'Collez des noms de drapeaux possibles (un par ligne : wikis, datamines, fichiers du jeu…). L\'outil teste CRC32, Murmur3 et FNV‑1a et nomme les entrées qui correspondent.')}</p>
+      <textarea id="dictIn" placeholder="IsGet_Obj_DRStone_Get&#10;Clear_Dungeon000&#10;…"></textarea>
+      <p><button class="btn" id="dictRun">${T('Test the names', 'Tester les noms')}</button> <span id="dictRes" class="small mute"></span></p></div>`;
+  }
+  if (E.TREE_READERS.includes(id.reader)) {
+    const b = bymlOf(targetData(S.caps[S.caps.length - 1]));
+    if (b && b.tree) {
+      const keys = Object.keys(b.tree);
+      h += `<div class="card"><h2>${T('Data tree', 'Arbre de données')} (${keys.length} ${T('entries', 'entrées')}, ${b.flat.size.toLocaleString(LOC)} ${T('values', 'valeurs')})</h2>
+        <p class="small mute">${T('Each value has a path. In a rule:', 'Chaque valeur a un chemin. Dans une règle :')} <span class="mono">CoinNum</span>, <span class="mono">ShineData[*]/IsGet</span> (${T('every element', 'tous les éléments')}), <span class="mono">ShineData[UniqueId=205]/IsGet</span> (${T('one specific element', 'un élément précis')}), <span class="mono">HackDictionary[=Wanwan]</span> (${T('list contains', 'liste qui contient')}).</p>
+        <div class="mono small">${keys.map(k => `<div style="padding:3px 0;border-top:1px solid var(--line)"><b>${esc(k)}</b> <span class="mute">${esc(describeNode(b.tree[k]))}</span></div>`).join('')}</div></div>`;
+    } else if (b && b.error) h += `<div class="card"><div class="note bad">${esc(E.treeFormat(id.reader).label)} ${T('unreadable:', 'illisible :')} ${esc(b.error)}</div></div>`;
+  }
+  if (id.strings.length && !E.TREE_READERS.includes(id.reader)) {
+    h += `<div class="card"><h2>${T('Texts found', 'Textes trouvés')}</h2><p class="small mute">${T('Player names, internal ids, versions… useful to understand the format.', 'Noms de joueur, identifiants internes, versions… utiles pour comprendre le format.')}</p>
+      <div class="mono small">${id.strings.slice(0, 60).map(s => `<div><span class="mute">${E.hexOff(s.off)}</span> ${esc(s.s.slice(0, 70))}${s.enc === 'UTF-16' ? ' <span class="mute">(UTF‑16)</span>' : ''}</div>`).join('')}</div></div>`;
+  }
+  out.innerHTML = h;
+  const run = $('#dictRun');
+  if (run) run.addEventListener('click', () => {
+    const names = $('#dictIn').value.split(/[\n,;]+/);
+    const keys = [...tabs[tabs.length - 1].keys()];
+    const r = E.matchDictionary(names, keys);
+    for (const [k, v] of r.found) S.dict.set(k, v);
+    $('#dictRes').textContent = r.found.size + T(' match(es) — ', ' correspondance(s) — ') + Object.entries(r.stats).filter(([, n]) => n).map(([a, n]) => a + T(': ', ' : ') + n).join(', ');
+    persist();
+  });
+}
+
+// ---------------------------------------------------------------- candidate rendering (diff + value search)
+function candKey(c) { return c.path !== undefined ? 'p' + c.path : c.hash !== undefined ? 'h' + c.hash : 'o' + c.off + ':' + c.size; }
+function where(c) {
+  if (c.path !== undefined) return esc(c.path).replace(/\//g, '/<wbr>');
+  if (c.hash !== undefined) { const n = S.dict.get(c.hash); return n ? `${esc(n.name)} <span class="mute">${E.hex(c.hash)}</span>` : E.hex(c.hash); }
+  return `${E.hexOff(c.off)} <span class="mute">${c.float ? 'f32' : 'u' + c.size * 8}</span>`;
+}
+function candRow(c) {
+  const k = candKey(c);
+  const kind = c.kind || (c.float ? 'float' : 'counter');
+  const vals = c.vals.map((v, i) => `<b title="${esc(S.caps[i] && S.caps[i].label)}">${fmt(v)}</b>`).join(' → ');
+  return `<div class="res" data-k="${esc(k)}">
+    <input type="checkbox" class="pick" ${S.sel.has(k) ? 'checked' : ''} aria-label="${T('Select', 'Sélectionner')}">
+    <div class="where">${where(c)}</div>
+    <div><span class="badge k-${kind}">${esc(E.KIND_LABEL[kind] || (kind === 'new' ? T('New entry', 'Nouvelle entrée') : kind))}</span> <button class="btn sm mk">${T('＋ Achievement', '＋ Succès')}</button></div>
+    <div class="vals">${vals}</div></div>`;
+}
+function bindCandList(box, list) {
+  const byKey = new Map(list.map(c => [candKey(c), c]));
+  box.onclick = (e) => {
+    const row = e.target.closest('.res'); if (!row) { if (e.target.id === 'more') { S.diffShown += 150; renderDiff(); } return; }
+    const c = byKey.get(row.dataset.k); if (!c) return;
+    if (e.target.classList.contains('mk')) { addAchievementFrom([c]); }
+  };
+  box.onchange = (e) => {
+    if (!e.target.classList.contains('pick')) return;
+    const k = e.target.closest('.res').dataset.k, c = byKey.get(k);
+    if (e.target.checked) S.sel.set(k, c); else S.sel.delete(k);
+    updateSelbar();
+  };
+}
+
+// ---------------------------------------------------------------- diff
+$('#runDiff').addEventListener('click', () => runDiff());
+$('#showNoise').addEventListener('change', () => { S.diff = null; runDiff(); });
+$('#diffFilter').addEventListener('click', (e) => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  S.diffFilter = c.dataset.f; S.diffShown = 150;
+  $$('#diffFilter .chip').forEach(x => x.classList.toggle('on', x === c));
+  renderDiff();
+});
+function controls() { return S.caps.map((c, i) => c.control ? i : -1).filter(i => i > 0); }
+function runDiff() {
+  if (S.caps.length < 2) { $('#diffSummary').innerHTML = '<div class="note">' + T('You need at least 2 captures.', 'Il faut au moins 2 captures.') + '</div>'; return; }
+  const datas = S.caps.map(targetData);
+  if (datas.some(d => !d)) { $('#diffSummary').innerHTML = '<div class="note bad">' + T('The analysed file is missing from at least one capture.', 'Le fichier analysé manque dans au moins une capture.') + '</div>'; return; }
+  const id = currentIdent();
+  if (!id.analyzable) { $('#diffSummary').innerHTML = '<div class="note bad">' + T('This file looks encrypted or compressed: comparing will only give noise.', 'Ce fichier semble chiffré ou compressé : la comparaison ne donnera que du bruit.') + '</div>'; }
+  const t0 = performance.now();
+  const tabs = hashTables();
+  const opts = { controls: controls(), showNoise: $('#showNoise').checked };
+  if (isByml()) {
+    const all = bymlAll();
+    if (!all) { $('#diffSummary').innerHTML = '<div class="note bad">' + T('Tree unreadable in at least one capture.', 'BYML illisible dans au moins une capture.') + '</div>'; return; }
+    S.diff = E.diffByml(all.map(x => x.flat), opts);
+    S.diff.ms = Math.round(performance.now() - t0); S.diffShown = 150; renderDiff(); return;
+  }
+  S.diff = tabs ? Object.assign(E.diffHash(tabs, opts), { mode: 'hash' }) : Object.assign(E.diffBinary(datas, opts), { mode: 'binary' });
+  S.diff.ms = Math.round(performance.now() - t0);
+  S.diffShown = 150;
+  renderDiff();
+}
+function renderDiff() {
+  const d = S.diff, box = $('#diffList');
+  if (!d) { box.style.display = 'none'; return; }
+  const counts = {};
+  for (const c of d.candidates) counts[c.kind] = (counts[c.kind] || 0) + 1;
+  const other = (counts.decreasing || 0) + (counts.variable || 0) + (counts.noise || 0) + (counts.timestamp || 0);
+  const parts = [['flag', T('flag(s)', 'drapeau(x)')], ['counter', T('counter(s)', 'compteur(s)')], ['bits', T('bit field(s)', 'champ(s) de bits')], ['float', T('float(s)', 'flottant(s)')], ['new', T('new entry(ies)', 'nouvelle(s) entrée(s)')]].filter(([k]) => counts[k]).map(([k, l]) => `<span class="k-${k}">${counts[k]} ${l}</span>`);
+  if (other) parts.push(`<span class="mute">${other} ${T('other(s)', 'autre(s)')}</span>`);
+  $('#diffSummary').innerHTML = (d.candidates.length ? `<p class="small">${parts.join(' · ')}</p>` : '<div class="note">' + T('No usable difference between the captures.', 'Aucune différence exploitable entre les captures.') + '</div>') +
+    `<p class="small mute">${d.mode === 'byml' ? T('Compared by path (', 'Comparaison par chemin (') + treeReader().toUpperCase() + ')' : d.mode === 'hash' ? T('Compared by key (hash)', 'Comparaison par clé (hash)') : T('Compared byte by byte', 'Comparaison octet par octet')} ${T('in', 'en')} ${d.ms} ms${d.noiseCount ? ' · ' + d.noiseCount + T(' value(s) set aside as noise thanks to the control captures', ' valeur(s) écartée(s) comme bruit grâce aux captures de contrôle') : controls().length ? '' : T(' · tip: a “control” capture removes noise', ' · astuce : une capture « contrôle » élimine le bruit')}${d.total > d.candidates.length ? ' · ' + d.total + T(' in total, the best ', ' au total, les ') + d.candidates.length + T(' shown', ' meilleures affichées') : ''}.</p>`;
+  const f = S.diffFilter;
+  const list = d.candidates.filter(c => f === 'all' || c.kind === f || (f === 'other' && ['decreasing', 'variable', 'noise', 'timestamp'].includes(c.kind)));
+  box.style.display = list.length ? '' : 'none';
+  box.innerHTML = list.slice(0, S.diffShown).map(candRow).join('') + (list.length > S.diffShown ? `<p style="text-align:center"><button class="btn" id="more">${T('Show more', 'Afficher plus')} (${list.length - S.diffShown})</button></p>` : '');
+  bindCandList(box, list);
+}
+
+// ---------------------------------------------------------------- automatic generation
+$('#autoGen').addEventListener('click', () => {
+  if (!S.diff) runDiff();
+  if (!S.diff) return;
+  const snaps = S.diff.mode === 'byml' ? bymlAll().map(x => x.tree) : S.caps.map(targetData);
+  const list = E.autoAchievements(snaps, S.diff, { dict: S.dict });
+  const groups = [];
+  for (const a of list) { let g = groups.find(x => x.name === a.group); if (!g) groups.push(g = { name: a.group, achs: [] }); g.achs.push(a); }
+  const hasCtl = controls().length > 0;
+  openDialog(`<h2>${T('Automatically generated achievements', 'Succès générés automatiquement')}</h2>
+    <p class="small mute">${T('Collections = 0→1 flags stored at regular intervals (with their neighbours not obtained yet); counters = values that go up. Tiers are based on the last capture: ideal with a 100% save.', 'Collections = drapeaux 0→1 rangés à intervalle régulier (avec leurs voisins pas encore obtenus) ; compteurs = valeurs qui montent. Paliers calés sur la dernière capture : idéal avec une save 100 %.')}${hasCtl ? '' : T(' Without a “control” capture, an in-game clock can look like a counter: check.', ' Sans capture « contrôle », une horloge de jeu peut passer pour un compteur : vérifiez.')}</p>
+    ${groups.length ? groups.map((g, gi) => `<div class="ach"><label style="margin:0;color:var(--text)"><input type="checkbox" class="agPick" data-g="${gi}" checked><b>${esc(g.name)}</b> <span class="mute small">· ${g.achs.length} ${T('achievements', 'succès')}</span></label>
+      <div class="small mute" style="margin-top:4px">${esc(g.achs[g.achs.length - 1].desc)}</div>
+      <div class="small mono" style="margin-top:4px">${g.achs.map(a => esc(a.name.split(/ ?: /)[1] || a.name)).join(' · ')}</div></div>`).join('')
+      : '<div class="empty">' + T('Nothing that generalises was found. Try a capture from the start of the game and a much more advanced one.', 'Rien de généralisable trouvé. Essayez avec une capture de début de partie et une capture bien plus avancée.') + '</div>'}
+    <div class="row" style="margin-top:10px">${groups.length ? '<button class="btn pri fix" id="agAdd">' + T('Add the selection', 'Ajouter la sélection') + '</button>' : ''}<button class="btn fix" id="agClose">${T('Close', 'Fermer')}</button></div>
+    <p class="small mute">${T('Then, tab 5: rename them.', 'Ensuite, onglet 5 : renommez-les.')}${sample ? T(' Or “✦ Claude suggestions” for meaningful names.', ' Ou « ✦ Suggestions de Claude » pour des noms parlants.') : ''}</p>`);
+  $('#agClose').onclick = closeDialog;
+  const add = $('#agAdd');
+  if (add) add.onclick = () => {
+    const d = ensureDef();
+    if (S.diff.mode === 'binary') { d.reader = 'binary_le'; } else if (S.diff.mode === 'byml') { d.reader = treeReader(); keepXor(d); } else if (!d.reader) d.reader = currentIdent().reader;
+    if (!d.save_files || !d.save_files.length) d.save_files = [S.target];
+    let n = 0;
+    $$('.agPick').forEach(cb => { if (!cb.checked) return; for (const a of groups[+cb.dataset.g].achs) { const { group, auto, ...rest } = a; d.achievements.push(Object.assign({ id: uniqueId(slug(a.name)) }, rest)); n++; } });
+    persist(); closeDialog(); toast(n + T(' achievements added', ' succès ajoutés')); showTab('ach');
+  };
+});
+
+// ---------------------------------------------------------------- value search
+function renderValInputs() {
+  const box = $('#valInputs');
+  const prev = $$('#valInputs input').map(i => i.value);
+  box.innerHTML = S.caps.length ? S.caps.map((c, i) => `<div class="row"><label class="fix" style="width:40%;margin:6px 0">${esc(c.label)}</label><input type="text" inputmode="decimal" class="valIn" value="${esc(prev[i] || '')}" placeholder="${T('unknown', 'inconnue')}"></div>`).join('') : '<div class="empty">' + T('Add captures first.', 'Ajoutez des captures d\'abord.') + '</div>';
+}
+$('#runVal').addEventListener('click', () => {
+  const known = $$('.valIn').map(i => i.value.trim() === '' ? null : +i.value.replace(',', '.').replace(/\s/g, ''));
+  if (!known.some(v => v !== null && !isNaN(v))) { $('#valSummary').innerHTML = '<div class="note">' + T('Enter at least one value.', 'Entrez au moins une valeur.') + '</div>'; return; }
+  const datas = S.caps.map(targetData);
+  if (datas.some(d => !d)) { $('#valSummary').innerHTML = '<div class="note bad">' + T('The analysed file is missing from at least one capture.', 'Le fichier analysé manque dans au moins une capture.') + '</div>'; return; }
+  const tabs = hashTables();
+  const bAll = isByml() ? bymlAll() : null;
+  const res = bAll ? E.searchValueByml(bAll.map(x => x.flat), known) : tabs ? E.searchValueHash(tabs, known) : E.searchValue(datas, known, $('#valType').value, { unaligned: $('#valUnaligned').checked });
+  const given = known.filter(v => v !== null).length;
+  $('#valSummary').innerHTML = `<p class="small">${res.length >= 500 ? '500+' : res.length} ${T('location(s) found', 'emplacement(s) trouvé(s)')}.</p>` +
+    (res.length > 20 && given < 3 ? '<div class="note">' + T('Many results: take one more capture with a different value and add it to narrow down.', 'Beaucoup de résultats : faites une capture de plus avec une valeur différente et ajoutez-la pour affiner.') + '</div>' : '') +
+    (!res.length ? '<div class="note">' + T('Nothing found. Try “unaligned offsets”, another type, or the value may be stored differently (×10, in hundredths, encrypted…).', 'Rien trouvé. Essayez « offsets non alignés », un autre type, ou la valeur peut être stockée différemment (×10, en centièmes, chiffrée…).') + '</div>' : '');
+  const box = $('#valList');
+  box.style.display = res.length ? '' : 'none';
+  res.forEach(r => { r.kind = r.float ? 'float' : (E.classify(r.vals, []) || { kind: 'counter' }).kind; if (r.kind === 'variable' || r.kind === 'decreasing') r.kind = 'counter'; });
+  box.innerHTML = res.slice(0, 200).map(candRow).join('');
+  bindCandList(box, res);
+});
+
+// ---------------------------------------------------------------- selection bar
+function updateSelbar() {
+  const n = S.sel.size;
+  const vis = n > 0 && ($('#s-diff').classList.contains('on') || $('#s-value').classList.contains('on'));
+  $('#selbar').classList.toggle('on', vis);
+  $('#selN').textContent = n;
+  const arr = [...S.sel.values()];
+  $('#selExtend').disabled = !(arr.length >= 1 && (arr.every(c => c.path !== undefined) || arr.every(c => c.off !== undefined && c.size === arr[0].size)));
+}
+$('#selClear').addEventListener('click', () => { S.sel.clear(); $$('.pick').forEach(p => p.checked = false); updateSelbar(); });
+$('#selCount').addEventListener('click', () => { addAchievementFrom([...S.sel.values()], 'count'); });
+$('#selSum').addEventListener('click', () => { addAchievementFrom([...S.sel.values()], 'sum'); });
+$('#selExtend').addEventListener('click', () => {
+  const arr = [...S.sel.values()];
+  if (arr[0].path !== undefined) {
+    const all = bymlAll(); const lastTree = all[all.length - 1].tree;
+    const g = E.bymlGroupRule(lastTree, arr.map(c => c.path));
+    const have = S.caps.map((c, i) => esc(c.label) + ' ' + g.paths.reduce((n, p) => n + (E.queryByml(all[i].tree, p) || []).filter(v => v !== '' && v !== false && v !== 0 && v !== null).length, 0));
+    openDialog(`<h2>${T('Turn into a collection', 'Généraliser en collection')}</h2>
+      <p class="small mute">${T('The chosen items belong to ', 'Les éléments choisis appartiennent à ')}${g.paths.length > 1 ? T('these lists', 'ces listes') : T('this list', 'cette liste')}${T('; the rule will count every “obtained” item.', ' ; la règle comptera tous les éléments « obtenus ».')}</p>
+      <p class="mono small">${g.paths.map(esc).join('<br>')}</p>
+      <p><b>${g.total}</b> ${T('item(s) in total · obtained:', 'élément(s) au total · obtenus :')} ${have.join(' · ')}</p>
+      <div class="row"><div><label>${T('Target', 'Objectif')}</label><input id="gxT" inputmode="numeric" value="${g.total}"></div></div>
+      <div class="row" style="margin-top:12px"><button class="btn pri fix" id="gxOk">${T('Create a “count” achievement', 'Créer un succès « compter »')}</button><button class="btn fix" id="gxNo">${T('Close', 'Fermer')}</button></div>`);
+    $('#gxNo').onclick = closeDialog;
+    $('#gxOk').onclick = () => { closeDialog(); addBymlRule({ type: 'count', ...(g.paths.length === 1 ? { path: g.paths[0] } : { paths: g.paths }), target: +$('#gxT').value || g.total }, 'Collection', T('Get ', 'Obtenir ') + (+$('#gxT').value || g.total) + T(' item(s)', ' élément(s)')); };
+    return;
+  }
+  const size = arr[0].size;
+  const offs = arr.map(c => c.off);
+  const guess = E.extendSeries(S.caps.map(targetData), offs, size);
+  openDialog(`<h2>${T('Extend a series of flags', 'Étendre une série de drapeaux')}</h2>
+    <p class="small mute">${T('Collections (shrines, characters, levels…) are often stored at regular intervals. From your ', 'Les collections (sanctuaires, personnages, niveaux…) sont souvent rangées à intervalle régulier. À partir de vos ')}${offs.length}${T(' flag(s), the tool looks for neighbours that are 0 or 1 in every capture — including the ones not unlocked yet.', ' drapeau(x), l\'outil cherche les voisins qui valent 0 ou 1 dans toutes les captures — y compris ceux pas encore débloqués.')}</p>
+    <div class="row"><div><label>${T('Stride (bytes)', 'Pas (octets)')}</label><input id="exStride" inputmode="numeric" value="${guess.stride || size}"></div><div><label>${T('Max count', 'Nombre max')}</label><input id="exMax" inputmode="numeric" value="256"></div><div><label>${T('Zeros allowed at the edges', 'Zéros tolérés aux bords')}</label><input id="exZero" inputmode="numeric" value="8"></div></div>
+    <p><button class="btn" id="exRun">${T('Recompute', 'Recalculer')}</button></p>
+    <div id="exOut"></div>
+    <div class="row" style="margin-top:12px"><button class="btn pri fix" id="exCount">${T('Create a “count” achievement', 'Créer un succès « compter »')}</button><button class="btn fix" id="exClose">${T('Close', 'Fermer')}</button></div>`);
+  let cur = guess;
+  const show = () => { $('#exOut').innerHTML = `<p><b>${cur.offsets.length}</b> offsets, ${T('from', 'de')} <span class="mono">${E.hexOff(cur.offsets[0])}</span> ${T('to', 'à')} <span class="mono">${E.hexOff(cur.offsets[cur.offsets.length - 1])}</span>, ${T('stride', 'pas')} ${cur.stride}.</p><p class="small mute">${T('Currently at 1:', 'Actuellement à 1 :')} ${S.caps.map((c, i) => esc(c.label) + ' ' + cur.offsets.filter(o => E.rd(targetData(c), o, size) === 1).length).join(' · ')}</p>`; };
+  show();
+  $('#exRun').onclick = () => { cur = E.extendSeries(S.caps.map(targetData), offs, size, { stride: +$('#exStride').value || 0, maxCount: +$('#exMax').value || 256, maxZeroRun: +$('#exZero').value }); show(); };
+  $('#exClose').onclick = closeDialog;
+  $('#exCount').onclick = () => { closeDialog(); addAchievementFrom(cur.offsets.map(o => ({ off: o, size, vals: S.caps.map(c => E.rd(targetData(c), o, size)), kind: 'flag' })), 'count', { target: cur.offsets.length }); };
+});
+function openDialog(html) { $('#dlgBox').innerHTML = html; $('#dlg').classList.add('on'); }
+function closeDialog() { $('#dlg').classList.remove('on'); }
+$('#dlg').addEventListener('click', (e) => { if (e.target.id === 'dlg') closeDialog(); });
+
+// ---------------------------------------------------------------- definitions
+function ensureDef() {
+  if (S.def) return S.def;
+  const id = currentIdent();
+  const b = BUILTIN[S.game.title_id];
+  const files = b && b.save_files && b.save_files.length && b.reader === (id && id.reader) ? b.save_files.slice() : (S.target ? [S.target] : []);
+  const base = { title_id: S.game.title_id, name: S.game.name, reader: id ? id.reader : '', save_files: files, achievements: [] };
+  if (id && id.magic) base.magic = id.magic;
+  if (id && id.xorKey) base.xor_key = id.xorKey;
+  S.def = base;
+  return base;
+}
+function slug(s) { return (s || 'ach').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 28) || 'ach'; }
+function uniqueId(base) { const d = ensureDef(); let id = base, n = 2; while (d.achievements.some(a => a.id === id)) id = base + '_' + n++; return id; }
+function nice(v) { if (v <= 1) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p; return 10 * p; }
+// XOR-obfuscated saves: the definition keeps the key so that the app can read the file.
+function keepXor(d) { const id = currentIdent(); if (id && id.xorKey) d.xor_key = id.xorKey; }
+function addBymlRule(rule, name, desc) {
+  const d = ensureDef();
+  d.reader = treeReader();
+  keepXor(d);
+  if (!d.save_files || !d.save_files.length) d.save_files = [S.target];
+  d.achievements.push({ id: uniqueId(slug(name)), name, desc, points: 10, rule });
+  S.sel.clear(); $$('.pick').forEach(p => p.checked = false); updateSelbar();
+  persist(); toast(T('Achievement added — tab 5 to name it', 'Succès ajouté — onglet 5 pour le nommer'));
+}
+function addAchievementFrom(cands, mode, extra = {}) {
+  if (cands[0].path !== undefined) {
+    const last = (c) => c.vals[c.vals.length - 1];
+    const leafName = (p) => p.replace(/\[[^\]]*\]/g, '').split('/').filter(Boolean).pop() || p;
+    if (cands.length === 1 && !mode) {
+      const c = cands[0];
+      if (c.kind === 'flag' || c.kind === 'new') return addBymlRule({ type: 'flag', path: c.path, target: 1 }, leafName(c.path), c.path + T(' obtained', ' obtenu'));
+      const t = nice(Math.max(1, Math.abs(+last(c) || 1) * 1.5));
+      return addBymlRule({ type: 'flag', path: c.path, target: t }, leafName(c.path) + ' ' + t, T('Reach ', 'Atteindre ') + t + ' (' + c.path + ')');
+    }
+    const type = mode || 'count';
+    const paths = cands.map(c => c.path);
+    const target = extra.target || (type === 'count' ? paths.length : nice(Math.max(1, cands.reduce((n, c) => n + (+last(c) || 0), 0) * 1.5)));
+    return addBymlRule({ type, paths, target }, type === 'count' ? 'Collection ' + target : 'Total ' + target, type === 'count' ? T('Get ', 'Obtenir ') + target + T(' out of ', ' sur ') + paths.length : T('Reach a total of ', 'Atteindre un total de ') + target);
+  }
+  const d = ensureDef();
+  const isHash = cands[0].hash !== undefined;
+  if (isHash && d.reader === 'binary_le') d.reader = currentIdent().reader || 'gamedata_hash';
+  if (!isHash && !d.reader) d.reader = 'binary_le';
+  const last = (c) => c.vals[c.vals.length - 1];
+  const ref = (c) => isHash ? (S.dict.get(c.hash) ? S.dict.get(c.hash).name : E.hex(c.hash)) : E.hexOff(c.off);
+  let rule, name, desc;
+  if (cands.length === 1 && !mode) {
+    const c = cands[0];
+    if (c.kind === 'flag') { rule = { type: 'flag', target: 1 }; name = T('New flag', 'Nouveau drapeau'); desc = T('Unlocked when ', 'Débloqué quand ') + ref(c) + T(' becomes 1', ' passe à 1'); }
+    else { const tgt = nice(Math.max(1, Math.abs(last(c)) * 1.5)); rule = { type: 'flag', target: tgt }; name = T('Counter ', 'Compteur ') + tgt; desc = T('Reach ', 'Atteindre ') + tgt + ' (' + ref(c) + ')'; }
+    if (isHash) { rule[S.dict.get(c.hash) ? 'name' : 'hash'] = ref(c); if (c.float) rule.float = true; }
+    else { rule.offset = E.hexOff(c.off); rule.size = c.size; rule.max = c.kind === 'flag' ? 1 : Math.min(4294967295, Math.max(1000, nice(Math.abs(last(c)) * 1000))); }
+  } else {
+    const type = mode || 'count';
+    const total = type === 'count' ? cands.length : cands.reduce((s, c) => s + last(c), 0);
+    rule = { type, target: extra.target || (type === 'count' ? cands.length : nice(Math.max(1, total * 1.5))) };
+    if (isHash) rule.names = cands.map(ref);
+    else { rule.offsets = cands.map(c => E.hexOff(c.off)); rule.size = cands[0].size; rule.max = type === 'count' ? 1 : Math.min(4294967295, Math.max(1000, nice(Math.max(...cands.map(c => Math.abs(last(c)))) * 1000))); }
+    name = type === 'count' ? 'Collection (' + rule.target + ')' : 'Total ' + rule.target;
+    desc = type === 'count' ? T('Get ', 'Obtenir ') + rule.target + T(' item(s) out of ', ' élément(s) sur ') + cands.length : T('Reach a total of ', 'Atteindre un total de ') + rule.target;
+  }
+  if (cands.some(c => c.float) && !isHash) toast(T('Careful: the binary_le reader does not read floats', 'Attention : le lecteur binary_le ne lit pas les flottants'));
+  if (cands.some(c => c.kind === 'bits')) toast(T('Bit field: the app compares the whole value, check the test', 'Champ de bits : l\'app compare la valeur entière, vérifiez le test'));
+  d.achievements.push({ id: uniqueId(slug(name)), name, desc, points: 10, rule });
+  S.sel.clear(); $$('.pick').forEach(p => p.checked = false); updateSelbar();
+  persist();
+  toast(T('Achievement added — tab 5 to name it', 'Succès ajouté — onglet 5 pour le nommer'));
+}
+
+// ---------------------------------------------------------------- achievements editor
+function syncHeader() {
+  const d = S.def; if (!d) return;
+  d.reader = $('#dReader').value;
+  d.magic = $('#dMagic').value.trim(); if (!d.magic) delete d.magic;
+  d.save_files = $('#dFiles').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const tsize = (() => { const c = S.caps[S.caps.length - 1]; const x = c && targetData(c); return x ? x.length : 0; })();
+  if ($('#dSizeOn').checked && (d.file_size || tsize)) d.file_size = d.file_size || tsize; else delete d.file_size;
+  d.title_id = S.game.title_id || d.title_id; d.name = S.game.name || d.name;
+}
+['#dReader', '#dMagic', '#dFiles', '#dSizeOn'].forEach(s => $(s).addEventListener('change', () => { ensureDef(); syncHeader(); renderAch(); persist(); }));
+function renderAch() {
+  const d = ensureDef();
+  if (S.game.title_id) { d.title_id = S.game.title_id; d.name = S.game.name; }
+  $('#dReader').value = d.reader || '';
+  $('#dMagic').value = d.magic || '';
+  $('#dFiles').value = (d.save_files || []).join('\n');
+  const c = S.caps[S.caps.length - 1], x = c && targetData(c);
+  $('#dSizeVal').textContent = d.file_size || (x ? x.length : '—');
+  $('#dSizeOn').checked = !!d.file_size;
+  $('#loadBuiltin').style.display = BUILTIN[d.title_id] ? '' : 'none';
+  const evals = S.caps.map(cap => E.evaluate(d, cap.files, { fallback: targetFile(cap) }).results);
+  const named = S.caps.every(c => { const f = targetFile(c); return !f || (d.save_files || []).some(p => f.path === p || f.path.endsWith('/' + p)); });
+  $('#fileWarn').innerHTML = d.reader && S.target && !named && (d.save_files || []).length
+    ? `<div class="note">${T('Your captures were renamed (e.g. “', 'Vos captures ont été renommées (ex. « ')}${esc(S.target)}${T('”) but the app will read ', ' ») mais l\'app lira ')}${d.save_files.map(esc).join(', ')}${T('. For the tests here, each capture\'s file is used instead. Keep the real save file names in the list.', '. Pour les tests ici, le fichier de chaque capture est utilisé à la place. Gardez les vrais noms de la sauvegarde dans la liste.')}</div>` : '';
+  $('#achCount').textContent = '(' + d.achievements.length + ')';
+  $('#achList').innerHTML = d.achievements.length ? d.achievements.map((a, i) => {
+    const test = evals.map((r, ci) => {
+      const e = r[i]; if (!e || e.skip) return '';
+      return `<span class="${e.note ? 'err' : e.met ? 'met' : 'no'}" title="${esc(S.caps[ci].label + (e.note ? ' — ' + e.note : ''))}">${ci + 1}: ${fmt(e.value)}${e.met ? ' ✓' : ''}</span>`;
+    }).join('');
+    const note = evals.length && evals[0][i] && evals[0][i].note ? `<div class="small" style="color:var(--bad)">${esc(evals[evals.length - 1][i].note || evals[0][i].note)}</div>` : '';
+    const isSave = ['flag', 'value', 'count', 'sum'].includes(a.rule && a.rule.type);
+    return `<div class="ach" data-i="${i}">
+      <div class="top"><input class="aName" value="${esc(a.name)}" placeholder="${T('Name', 'Nom')}"><select class="aPts fix" style="width:auto">${[5, 10, 25, 50, 100].map(p => `<option ${p === a.points ? 'selected' : ''}>${p}</option>`).join('')}</select><button class="btn sm aDel fix" aria-label="${T('Delete', 'Supprimer')}">✕</button></div>
+      <input class="aDesc" value="${esc(a.desc)}" placeholder="Description" style="margin-top:6px">
+      <div class="row" style="margin-top:6px"><div><label style="margin:0">${T('Target', 'Objectif')}</label><input class="aTarget" inputmode="decimal" value="${esc(a.rule && a.rule.target !== undefined ? a.rule.target : 1)}"></div><label class="fix" style="margin-top:18px"><input type="checkbox" class="aHidden" ${a.hidden ? 'checked' : ''}>${T('hidden', 'caché')}</label><div class="fix mono small mute" style="margin-top:18px">${esc(a.id)}</div></div>
+      <details style="margin-top:6px"><summary>${T('Rule (JSON)', 'Règle (JSON)')}</summary><textarea class="aRule">${esc(JSON.stringify(a.rule, null, 1))}</textarea></details>
+      ${isSave && S.caps.length ? `<div class="test">${test}</div>${note}` : (!isSave ? '<div class="small mute" style="margin-top:6px">' + T('Rule based on play statistics (time / launches).', 'Règle basée sur les statistiques de jeu (temps / lancements).') + '</div>' : '')}
+    </div>`;
+  }).join('') : '<div class="empty">' + T('No achievement yet. Add some from “Differences” or “Known value”.', 'Aucun succès. Ajoutez-en depuis « Différences » ou « Valeur connue ».') + '</div>';
+  renderExport();
+}
+$('#achList').addEventListener('change', (e) => {
+  const box = e.target.closest('.ach'); if (!box) return;
+  const a = S.def.achievements[+box.dataset.i];
+  const cl = e.target.classList;
+  if (cl.contains('aName')) { a.name = e.target.value; if (/^(nouveau_drapeau|compteur_|new_flag|counter_|collection_|total_|ach|nouveau|new_ach)/.test(a.id)) a.id = uniqueIdExcept(slug(a.name), a); }
+  else if (cl.contains('aDesc')) a.desc = e.target.value;
+  else if (cl.contains('aPts')) a.points = +e.target.value;
+  else if (cl.contains('aHidden')) { if (e.target.checked) a.hidden = true; else delete a.hidden; }
+  else if (cl.contains('aTarget')) { const v = +e.target.value.replace(',', '.'); if (!isNaN(v)) a.rule.target = v; }
+  else if (cl.contains('aRule')) { try { a.rule = JSON.parse(e.target.value); } catch (err) { toast(T('Invalid rule JSON: ', 'JSON de règle invalide : ') + err.message); return; } }
+  persist(); renderAch();
+});
+function uniqueIdExcept(base, self) { let id = base, n = 2; while (S.def.achievements.some(a => a !== self && a.id === id)) id = base + '_' + n++; return id; }
+$('#achList').addEventListener('click', (e) => {
+  if (!e.target.closest('.aDel')) return;
+  const i = +e.target.closest('.ach').dataset.i;
+  S.def.achievements.splice(i, 1); persist(); renderAch();
+});
+$('#addEmpty').addEventListener('click', () => {
+  const d = ensureDef();
+  const rule = d.reader === 'binary_le' ? { type: 'flag', offset: '0x0', size: 4, target: 1, max: 1000000 } : E.TREE_READERS.includes(d.reader) ? { type: 'flag', path: d.reader === 'json' ? 'playerData/geo' : d.reader === 'byml' ? 'CoinNum' : T('PropertyName', 'NomDeLaPropriete'), target: 100 } : d.reader ? { type: 'flag', name: T('FlagName', 'NomDuDrapeau') } : { type: 'playtime_hours', target: 10 };
+  d.achievements.push({ id: uniqueId(T('new_ach', 'nouveau')), name: T('New achievement', 'Nouveau succès'), desc: '', points: 10, rule });
+  persist(); renderAch();
+});
+$('#loadBuiltin').addEventListener('click', () => {
+  const b = BUILTIN[ensureDef().title_id]; if (!b) return;
+  const mine = S.def.achievements.filter(a => !b.achievements.some(x => x.id === a.id));
+  const keepReader = S.def.reader && !b.reader;
+  S.def = JSON.parse(JSON.stringify(b));
+  if (keepReader) { const id = currentIdent(); S.def.reader = id ? id.reader : 'binary_le'; S.def.save_files = S.target ? [S.target] : []; if (id && id.magic) S.def.magic = id.magic; }
+  S.def.achievements.push(...mine);
+  persist(); renderAch(); toast(b.achievements.length + T(' built-in achievements loaded', ' succès intégrés chargés') + (mine.length ? ' + ' + mine.length + T(' of yours', ' à vous') : ''));
+});
+$('#importJson').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text());
+    if (!j.achievements) throw new Error(T('no “achievements” list', 'pas de liste « achievements »'));
+    S.def = j;
+    if (j.title_id) { S.game = { title_id: j.title_id.toUpperCase(), name: j.name || '' }; renderGameSel(); }
+    persist(); renderAch(); toast(T('Definition imported: ', 'Définition importée : ') + j.achievements.length + T(' achievements', ' succès'));
+  } catch (err) { toast(T('Invalid JSON: ', 'JSON invalide : ') + err.message); }
+});
+
+// ---------------------------------------------------------------- export
+function defJson() {
+  const d = ensureDef();
+  const o = { title_id: d.title_id, name: d.name, reader: d.reader || '' };
+  if (d.magic) o.magic = d.magic;
+  if (d.file_size) o.file_size = d.file_size;
+  o.save_files = d.save_files || [];
+  for (const k of Object.keys(d)) if (!(k in o) && k !== 'achievements') o[k] = d[k];
+  o.achievements = d.achievements;
+  return JSON.stringify(o, null, 1);
+}
+
+// ---------------------------------------------------------------- 6. PC -> Switch (tools/pc2switch/match.js)
+const P = PC2Switch;
+const pc = { bundle: null, steam: null, steamName: '', drafts: null };
+function steamChoices() {
+  const out = [];
+  for (const [appid, l] of Object.entries(PCDATA.steam || {})) out.push({ appid, name: l.name || ('app ' + appid), achievements: l.achievements });
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+function catRow(tid) { return (PCDATA.catalog || []).find(r => r[0] === tid); }
+function renderPc() {
+  const ch = steamChoices();
+  const row = catRow(S.game.title_id);
+  const sel = $('#pcSteam');
+  const cur = pc.steam ? 'file' : (row && PCDATA.steam && PCDATA.steam[row[2]] ? String(row[2]) : '');
+  sel.innerHTML = (pc.steam ? `<option value="file">${esc(pc.steamName)} (${T('loaded', 'chargée')})</option>` : '') + '<option value="">' + T('— Choose —', '— Choisir —') + '</option>' +
+    ch.map(c => `<option value="${c.appid}">${esc(c.name)} · ${c.achievements.length} ${T('achievements', 'succès')}</option>`).join('');
+  sel.value = cur;
+  const cat = PCDATA.catalog || [];
+  $('#pcCatInfo').textContent = cat.length ? T(`${cat.length} Switch games also on Steam (${PCDATA.generated || '?'}), ${cat.filter(r => r[3] > 0).length} of them with achievements. Generated by tools/pc2switch/catalog.js.`, `${cat.length} jeux Switch aussi sur Steam (${PCDATA.generated || '?'}), dont ${cat.filter(r => r[3] > 0).length} avec des succès. Généré par tools/pc2switch/catalog.js.`) :
+    T('Catalogue not generated yet: run the “PC to Switch” workflow on GitHub, then rebuild the Save Lab.', 'Catalogue pas encore généré : lancez le workflow « PC → Switch » sur GitHub, puis reconstruisez Save Lab.');
+  renderCat();
+  renderBundle();
+  renderDrafts();
+}
+function renderCat() {
+  const q = ($('#pcCatQ').value || '').toLowerCase();
+  const cat = (PCDATA.catalog || []).filter(r => !q || r[1].toLowerCase().includes(q) || String(r[0]).toLowerCase().includes(q));
+  const mine = r => /^(supported|scanned|playtime)/.test(r[5] || '');
+  cat.sort((a, b) => mine(b) - mine(a) || (b[3] || 0) - (a[3] || 0));
+  $('#pcCat').innerHTML = cat.slice(0, 200).map(r => `<div class="pcrow small"><b>${esc(r[1])}</b> <span class="mono mute">${r[0]}</span><br>Steam ${r[2]}${r[4] !== 'exact' ? ' (' + esc(r[4]) + ')' : ''} · ${r[3] == null ? '?' : r[3]} ${T('achievements', 'succès')} · <span class="mute">${esc(r[5] || '')}</span>` +
+    (r[3] > 0 ? `<br><button class="btn sm" data-use="${esc(r[0])}">${T('Use this list', 'Utiliser cette liste')}</button>` : '') + '</div>').join('') +
+    (cat.length > 200 ? `<p class="small mute">… ${cat.length - 200} ${T('more, narrow the search.', 'autres, affinez la recherche.')}</p>` : '');
+}
+$('#pcCatQ').addEventListener('input', renderCat);
+// "Use this list": the game's Steam list goes into "Steam achievements -> rules". The 20-odd lists of our own
+// games are built into the page; the others are files published next to it on the website (steam/<appid>.json,
+// .github/workflows/pages.yml), downloaded only when asked. Saves are never sent anywhere.
+const STEAM_SITE = 'https://imp3r1us.github.io/TrophyNX/steam/';
+async function fetchSteamList(appid) {
+  const urls = ['steam/' + appid + '.json'];
+  if (!location.href.startsWith('https://imp3r1us.github.io/')) urls.push(STEAM_SITE + appid + '.json');
+  for (const u of urls) {
+    try { const r = await fetch(u, { cache: 'force-cache' }); if (r.ok) { const j = await r.json(); if (j && Array.isArray(j.achievements) && j.achievements.length) return j; } } catch (e) { }
+  }
+  return null;
+}
+$('#pcCat').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-use]'); if (!b) return;
+  const row = catRow(b.dataset.use); if (!row) return;
+  const appid = String(row[2]);
+  if (!S.game.title_id) { S.game = { title_id: row[0], name: row[1], custom: !BUILTIN[row[0]] }; S.def = null; renderGameSel(); persist(); }
+  let list = PCDATA.steam && PCDATA.steam[appid];
+  if (!list) {
+    b.disabled = true; b.textContent = T('Loading…', 'Chargement…');
+    list = await fetchSteamList(appid);
+    b.disabled = false; b.textContent = T('Use this list', 'Utiliser cette liste');
+    if (!list) {
+      openDialog(`<h2>${esc(row[1])}</h2><p class="small">${T('This Steam list is not published on the website yet (it appears after the next “PC to Switch” run), or the page is offline.', 'Cette liste Steam n\'est pas encore publiée sur le site (elle arrive après le prochain passage « PC to Switch »), ou la page est hors ligne.')}</p>
+        <p class="small">${T('You can still import it by hand: save the file below, then “Import a Steam list (.json)”.', 'Vous pouvez quand même l\'importer à la main : enregistrez le fichier ci-dessous, puis « Importer une liste Steam (.json) ».')}</p>
+        <p class="small mono"><a href="${STEAM_SITE + appid}.json" target="_blank" rel="noopener">${STEAM_SITE + appid}.json</a></p>
+        <p><button class="btn" id="useNo">${T('Close', 'Fermer')}</button></p>`);
+      $('#useNo').onclick = closeDialog;
+      return;
+    }
+  }
+  pc.steam = list.achievements; pc.steamName = list.name || row[1]; pc.steamAppid = +appid;
+  renderPc();
+  $('#pcSteam').closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  toast(list.achievements.length + T(' Steam achievements loaded: now “Generate drafts”', ' succès Steam chargés : maintenant « Générer les brouillons »') + (S.caps.length ? '' : T(' (add a capture first, tab 1)', ' (ajoutez d\'abord une capture, onglet 1)')));
+});
+$('#pcBundle').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  try {
+    const b = JSON.parse(await f.text());
+    if (b.format !== 'trophynx-scan' && b.format !== 'switch-achievements-scan') throw new Error(T('this is not a scan_bundle.json', 'ce n\'est pas un scan_bundle.json'));
+    pc.bundle = b; renderBundle(); toast(b.games.length + T(' games in the scan', ' jeux dans le scan'));
+  } catch (err) { toast(T('Error: ', 'Erreur : ') + err.message); }
+});
+const VERD = { supported: T('save achievements already supported', 'succès de sauvegarde déjà pris en charge'), draftable: T('readable (JSON/BYML/GVAS/NRBF): drafts possible', 'lisible (JSON/BYML/GVAS/NRBF) : brouillons possibles'), text: T('text (XML…): a reader is needed', 'texte (XML…) : lecteur à écrire'), binary: T('binary: captures + differences', 'binaire : captures + différences'), encrypted: T('encrypted or compressed', 'chiffré ou compressé'), 'no-save': T('no save data', 'pas de sauvegarde') };
+function renderBundle() {
+  const b = pc.bundle;
+  if (!b) { $('#pcBundleOut').innerHTML = ''; return; }
+  const order = { draftable: 0, text: 1, binary: 2, supported: 3, encrypted: 4, 'no-save': 5 };
+  const games = b.games.slice().sort((x, y) => (order[x.verdict] ?? 9) - (order[y.verdict] ?? 9) || x.name.localeCompare(y.name));
+  $('#pcBundleOut').innerHTML = `<p class="small mute">${T('Scan of', 'Scan du')} ${new Date(b.generated * 1000).toLocaleDateString(LOC)} · app ${esc(b.app_version)}</p>` + games.map((g, i) => {
+    const has = (g.files || []).some(x => x.data_b64);
+    const row = catRow(g.title_id);
+    return `<div class="pcrow"><b>${esc(g.name)}</b> <span class="badge">${esc(g.verdict)}</span><br><span class="small mute">${esc(VERD[g.verdict] || '')}${row ? ' · Steam ' + row[2] + ' (' + (row[3] ?? '?') + T(' achievements)', ' succès)') : ''}<br>` +
+      (g.files || []).map(x => esc(x.path) + ' — ' + esc(x.format) + ', ' + fmtBytes(x.size)).join('<br>') + (g.error ? esc(g.error) : '') + '</span>' +
+      (has ? `<br><button class="btn sm" data-load="${esc(g.title_id)}">${T('Load as a capture', 'Charger comme capture')}</button>` : '') + '</div>';
+  }).join('');
+}
+$('#pcBundleOut').addEventListener('click', (e) => {
+  const tid = e.target.dataset && e.target.dataset.load; if (!tid) return;
+  const g = pc.bundle.games.find(x => x.title_id === tid);
+  const files = g.files.filter(x => x.data_b64).map(x => { const bin = atob(x.data_b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return { path: x.path, data: u }; });
+  if (S.game.title_id !== tid) { S.game = { title_id: tid, name: g.name, custom: !BUILTIN[tid] }; S.def = null; renderGameSel(); }
+  S.caps.push({ id: nextId++, label: T('Console scan', 'Scan console'), control: false, files });
+  autoTarget(); S.diff = null; S.val = null; renderCaps(); persist();
+  toast(files.length + T(' file(s) loaded — choose the Steam list, then “Generate”', ' fichier(s) chargé(s) — choisissez la liste Steam puis « Générer »'));
+  renderPc();
+});
+$('#pcSteamFile').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  try {
+    const j = JSON.parse(await f.text());
+    const list = j.achievements || (j.game && j.game.availableGameStats && j.game.availableGameStats.achievements);
+    if (!Array.isArray(list) || !list.length) throw new Error(T('no achievement list in this file', 'aucune liste de succès dans ce fichier'));
+    pc.steam = list; pc.steamName = j.name || (j.game && j.game.gameName) || f.name; pc.steamAppid = j.appid ? +j.appid : null;
+    renderPc(); toast(list.length + T(' Steam achievements loaded', ' succès Steam chargés'));
+  } catch (err) { toast(T('Error: ', 'Erreur : ') + err.message); }
+});
+$('#pcRun').addEventListener('click', () => {
+  const v = $('#pcSteam').value;
+  const list = v === 'file' ? pc.steam : v && PCDATA.steam[v] ? PCDATA.steam[v].achievements : null;
+  if (!list) { toast(T('Choose or import a Steam list', 'Choisissez ou importez une liste Steam')); return; }
+  const trees = S.caps.map(c => bymlOf(targetData(c))).filter(x => x && x.flat);
+  // every readable file of the last capture: some games keep their own achievement list in a separate file
+  const last = S.caps[S.caps.length - 1];
+  const files = last ? last.files.map(f => { let d = null; try { d = E.parseTree(f.data); } catch (e) { } return d ? { path: f.path, flat: E.flattenByml(d.tree), reader: d.reader } : null; }).filter(Boolean) : [];
+  const st = files.length ? P.selfTracked(list, files) : null;
+  if (!trees.length && !st) { toast(T('Add a readable capture (JSON/BYML…) in tab 1 or from the scan', 'Ajoutez une capture lisible (JSON/BYML…) dans l\'onglet 1 ou depuis le scan')); return; }
+  pc.self = st ? { file: st.file, found: st.found, reader: files.find(f => f.path === st.file).reader } : null;
+  if (st) pc.drafts = st.drafts;
+  else { const adv = trees[trees.length - 1].flat, fresh = trees.length > 1 ? trees[0].flat : null; pc.drafts = P.draftRules(list, adv, fresh); }
+  pc.appid = v === 'file' ? (pc.steamAppid || null) : +v;
+  renderDrafts();
+});
+function renderDrafts() {
+  const d = pc.drafts;
+  if (!d) { $('#pcOut').innerHTML = ''; return; }
+  const sum = P.summary(d);
+  const order = { sure: 0, maybe: 1, unmatched: 2, skip: 3 };
+  const lab = { sure: T('sure', 'sûr'), maybe: T('check', 'à vérifier'), unmatched: T('not found', 'non trouvé'), skip: T('not in save', 'hors save') };
+  const ruleTxt = r => !r ? '' : r.paths ? r.paths.length + T(' flags (', ' drapeaux (') + r.paths[0] + '…) ≥ ' + r.target : r.path + ' ≥ ' + r.target;
+  $('#pcOut').innerHTML = (pc.self ? `<div class="note ok">${T('This game records its own achievements in', 'Ce jeu enregistre lui-même ses succès dans')} <b>${esc(pc.self.file)}</b> (${pc.self.found} ${T('found under their Steam names): every achievement gets an exact rule on that file.', 'trouvés sous leur nom Steam) : chaque succès a une règle exacte sur ce fichier.')}</div>` : '') + `<div class="note">${sum.sure} ${T('sure', 'sûr(s)')} · ${sum.maybe} ${T('to check', 'à vérifier')} · ${sum.unmatched} ${T('not found', 'non trouvé(s)')} · ${sum.skip} ${T('not in the save', 'hors sauvegarde')}</div>
+    <div class="row"><button class="btn pri fix" id="pcAddSure">${T('Add the sure ones to the definition', 'Ajouter les sûrs à la définition')}</button><button class="btn fix" id="pcAddAll">${T('Add sure + to check', 'Ajouter sûrs + à vérifier')}</button></div>` +
+    d.slice().sort((a, b) => order[a.confidence] - order[b.confidence]).map(x => `<div class="pcrow small"><span class="cf cf-${x.confidence}">${lab[x.confidence]}</span><b>${esc(x.title)}</b> — ${esc(x.desc)}` +
+      (x.rule ? `<br><span class="mono">${esc(ruleTxt(x.rule))}</span>` : '') + (x.note ? `<br><span class="mute">${esc(x.note)}</span>` : '') + (x.why ? `<br><span class="mute">${esc(x.why)}</span>` : '') +
+      ((x.candidates || []).length && x.confidence !== 'sure' ? '<br><span class="mute">' + T('candidates: ', 'candidats : ') + x.candidates.map(c => esc(c.path) + ' (' + c.score + T(', value ', ', valeur ') + fmt(c.value) + ')').join(' · ') + '</span>' : '') + '</div>').join('');
+  $('#pcAddSure').onclick = () => addDrafts(false);
+  $('#pcAddAll').onclick = () => addDrafts(true);
+}
+function addDrafts(includeMaybe) {
+  const d = ensureDef();
+  d.reader = pc.self ? pc.self.reader : treeReader();
+  keepXor(d);
+  if (pc.self) d.save_files = [pc.self.file];
+  else if (!d.save_files || !d.save_files.length) d.save_files = [S.target];
+  const gen = P.buildDefinition({ title_id: S.game.title_id, name: S.game.name, reader: d.reader, save_files: d.save_files, appid: pc.appid }, pc.drafts, { includeMaybe });
+  let n = 0;
+  for (const a of gen.achievements) {
+    if (d.achievements.some(x => x._api === a._api || JSON.stringify(x.rule) === JSON.stringify(a.rule))) continue;
+    a.id = uniqueId(a.id); d.achievements.push(a); n++;
+  }
+  persist(); toast(n + T(' achievement(s) added — tab 5 to check and export', ' succès ajouté(s) — onglet 5 pour vérifier et exporter'));
+}
+
+function renderExport() {
+  const d = ensureDef();
+  const errs = E.validate(d);
+  $('#valid').innerHTML = errs.length ? `<div class="note bad">${errs.map(esc).join('<br>')}</div>` : (d.achievements.length ? '<div class="note ok">' + T('Valid definition for the app.', 'Définition valide pour l\'app.') + '</div>' : '');
+  $('#jsonOut').textContent = defJson();
+  $$('.fname').forEach(x => { x.textContent = (d.title_id || 'TITLEID') + '.json'; });
+  $('#dlName').textContent = (d.title_id || 'TITLEID') + '.json';
+}
+// Share: pre-filled "Share an achievement list" issue on GitHub; a bot checks it and opens a pull request
+// adding drafts/community/<TITLEID>.json (.github/workflows/share-list.yml). Saves are never sent.
+const SHARE_URL = 'https://github.com/Imp3r1us/TrophyNX/issues/new?template=achievement-list.yml';
+$('#shareGh').addEventListener('click', () => {
+  const d = ensureDef();
+  const errs = E.validate(d);
+  if (!d.achievements.length || errs.length) { toast(T('Fix the list first (see the checks above)', 'Corrigez d\'abord la liste (voir les vérifications ci-dessus)')); return; }
+  const compact = JSON.stringify(JSON.parse(defJson()));
+  const enc = encodeURIComponent;
+  let url = SHARE_URL + '&title=' + enc('[List] ' + (d.name || d.title_id)) + '&game=' + enc(d.name || '');
+  const fits = (url + '&json=' + enc(compact)).length <= 7500;   // GitHub refuses very long links
+  if (fits) url += '&json=' + enc(compact);
+  openDialog(`<h2>${T('Share this list with everyone', 'Partager cette liste avec tout le monde')}</h2>
+    <p class="small">${T('This opens a pre-filled page on GitHub (a free account is needed). When you submit it:', 'Cela ouvre une page pré-remplie sur GitHub (il faut un compte gratuit). Quand vous l\'envoyez :')}</p>
+    <ul class="small">
+      <li>${T('the list is <b>public</b> (achievement names and rules only: <b>your save files are never sent</b>);', 'la liste est <b>publique</b> (noms des succès et règles seulement : <b>vos sauvegardes ne sont jamais envoyées</b>) ;')}</li>
+      <li>${T('a bot checks it within a minute and replies on the page;', 'un robot la vérifie en une minute et répond sur la page ;')}</li>
+      <li>${T('once approved, it is added to <code>drafts/community/</code> so that anyone can install it.', 'une fois validée, elle est ajoutée à <code>drafts/community/</code> pour que tout le monde puisse l\'installer.')}</li>
+    </ul>
+    ${fits ? '' : `<div class="note">${T('This list is too long for a link: it will be copied, then paste it into the “Achievement list (JSON)” field on GitHub.', 'Cette liste est trop longue pour un lien : elle sera copiée, collez-la ensuite dans le champ « Achievement list (JSON) » sur GitHub.')}</div>`}
+    <p class="small mute">${T('On GitHub, also fill in the game version and whether you tested it on a console.', 'Sur GitHub, indiquez aussi la version du jeu et si vous l\'avez testée sur console.')}</p>
+    <div class="row" style="margin-top:10px"><a class="btn pri fix" id="shareGo" href="${esc(url)}" target="_blank" rel="noopener">${T('Open GitHub', 'Ouvrir GitHub')}</a><button class="btn fix" id="shareNo">${T('Cancel', 'Annuler')}</button></div>`);
+  $('#shareNo').onclick = closeDialog;
+  $('#shareGo').onclick = async () => {
+    if (!fits) { try { await navigator.clipboard.writeText(defJson()); toast(T('JSON copied: paste it on GitHub', 'JSON copié : collez-le sur GitHub')); } catch (e) { toast(T('Copy the JSON from the Export box first', 'Copiez d\'abord le JSON depuis l\'encadré Exporter')); } }
+    setTimeout(closeDialog, 300);
+  };
+});
+$('#copyJson').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(defJson()); toast(T('JSON copied', 'JSON copié')); }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($('#jsonOut')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast(T('Selected: use Copy', 'Sélectionné : utilisez Copier')); }
+});
+let downloads = null, sample = null;
+$('#dlJson').addEventListener('click', async () => {
+  const filename = ((S.def && S.def.title_id) || 'game') + '.json';
+  if (downloads) {
+    try { await downloads.save({ filename, data: defJson() }); }
+    catch (e) { toast(T('Download cancelled', 'Téléchargement annulé')); }
+    return;
+  }
+  // plain web page (GitHub Pages, local file): regular browser download
+  const url = URL.createObjectURL(new Blob([defJson()], { type: 'application/json' }));
+  const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+// ---------------------------------------------------------------- Claude suggestions
+$('#askClaude').addEventListener('click', async () => {
+  if (!sample) return;
+  const d = ensureDef();
+  const cands = (S.diff ? S.diff.candidates : []).filter(c => c.kind !== 'noise' && c.kind !== 'variable').slice(0, 80);
+  if (!cands.length) { toast(T('Run a comparison first (tab 3)', 'Lancez d\'abord une comparaison (onglet 3)')); return; }
+  const btn = $('#askClaude'); btn.disabled = true; btn.textContent = T('✦ Claude is thinking…', '✦ Claude réfléchit…');
+  const lines = cands.map(c => c.path !== undefined ? `path ${c.path} [${c.kind}] ${c.vals.map(fmt).join(' -> ')}` : `${c.hash !== undefined ? 'hash ' + E.hex(c.hash) + (S.dict.get(c.hash) ? ' (' + S.dict.get(c.hash).name + ')' : '') : 'offset ' + E.hexOff(c.off) + ' u' + c.size * 8}${c.float ? ' float' : ''} [${c.kind}] ${c.vals.map(fmt).join(' -> ')}`).join('\n');
+  const prompt = `Tu aides à créer des succès (achievements) pour le jeu Nintendo Switch « ${d.name || S.game.name || 'inconnu'} » (${d.title_id}) à partir de valeurs trouvées dans sa sauvegarde.
+Captures dans l'ordre, avec ce que le joueur a fait avant chacune : ${S.caps.map((c, i) => (i + 1) + '. ' + c.label + (c.control ? ' (contrôle)' : '')).join(' ; ')}.
+Valeurs qui ont changé (emplacement [type] valeurs par capture) :
+${lines}
+
+Propose au plus 8 succès plausibles, en t'appuyant sur les noms des captures et la forme des valeurs. Pour chacun : une interprétation de la valeur, un nom accrocheur ${T('en anglais', 'en français')}, une description dans la même langue, une description, des points (5, 10, 25, 50 ou 100), et la règle. Pour un chemin BYML, recopie-le à l'identique dans refs ; préfère les collections (plusieurs éléments d'une même liste) en type count. Règles possibles : {"type":"flag","target":N} sur un emplacement (valeur >= N), {"type":"count","target":N} sur plusieurs drapeaux (nombre non nuls >= N), {"type":"sum","target":N}. N'invente pas d'emplacements absents de la liste. Si une interprétation est incertaine, dis-le dans "why".
+Réponds UNIQUEMENT en JSON : {"suggestions":[{"refs":["0x1A0", "0xHASH" ou le chemin exact],"type":"flag|count|sum","target":N,"name":"...","desc":"...","points":10,"why":"..."}]}`;
+  try {
+    const r = await sample.json(prompt, { modelTier: 'default' });
+    const list = (r && r.suggestions) || [];
+    const byRef = new Map(cands.map(c => [(c.path !== undefined ? c.path : c.hash !== undefined ? E.hex(c.hash) : E.hexOff(c.off)).toUpperCase(), c]));
+    const usable = list.map(s => ({ s, cs: (s.refs || []).map(x => byRef.get(String(x).toUpperCase().replace(/^0X0*/, '0X').replace(/^0X/, '0x').toUpperCase()) || byRef.get(String(x).toUpperCase())).filter(Boolean) })).filter(x => x.cs.length);
+    openDialog(`<h2>${T('Claude suggestions', 'Suggestions de Claude')}</h2><p class="small mute">${T('To check: Claude guesses what the values mean from the names of your captures.', 'À vérifier : Claude devine le sens des valeurs d\'après les noms de vos captures.')}</p>` +
+      (usable.length ? usable.map((x, i) => `<div class="ach"><div class="top"><b style="flex:1">${esc(x.s.name)}</b><span class="mute small">${esc(x.s.points)} pts</span></div><div class="small">${esc(x.s.desc)}</div><div class="small mute" style="margin-top:4px">${esc(x.s.why || '')}</div><div class="small mono mute">${esc(x.s.type)} ≥ ${esc(x.s.target)} · ${x.cs.length} ${T('location(s)', 'emplacement(s)')}</div><p><button class="btn sm pri sgAdd" data-i="${i}">${T('Add', 'Ajouter')}</button></p></div>`).join('') : '<div class="empty">' + T('No usable suggestion.', 'Aucune suggestion exploitable.') + '</div>') +
+      '<p><button class="btn" id="sgClose">' + T('Close', 'Fermer') + '</button></p>');
+    $('#sgClose').onclick = closeDialog;
+    $$('.sgAdd').forEach(b => b.onclick = () => {
+      const x = usable[+b.dataset.i];
+      const n = S.def.achievements.length;
+      addAchievementFrom(x.cs, x.cs.length > 1 || x.s.type !== 'flag' ? (x.s.type === 'flag' ? 'count' : x.s.type) : undefined);
+      const a = S.def.achievements[n];
+      if (a) { a.name = x.s.name; a.desc = x.s.desc; a.points = [5, 10, 25, 50, 100].includes(+x.s.points) ? +x.s.points : 10; if (+x.s.target > 0) a.rule.target = +x.s.target; a.id = uniqueIdExcept(slug(a.name), a); }
+      b.disabled = true; b.textContent = T('Added', 'Ajouté'); persist(); renderAch();
+    });
+  } catch (e) {
+    if (e && e.code === 'not_granted') btn.style.display = 'none';
+    toast(e && e.code === 'rate_limited' ? T('Too many requests, try again later', 'Trop de demandes, réessayez plus tard') : T('Claude could not answer', 'Claude n\'a pas pu répondre'));
+  } finally { btn.disabled = false; btn.textContent = T('✦ Claude suggestions', '✦ Suggestions de Claude'); }
+});
+
+// ---------------------------------------------------------------- 0. automatic list (no AI: the same tools as the other
+// tabs, chained): two saves -> format -> differences -> collections/counters -> Steam list match -> names -> checks.
+const AU = { game: null, early: null, late: null, all: null };   // all: captures loaded from the Switch
+function auGames(q) {
+  q = q.trim().toLowerCase(); if (q.length < 2) return [];
+  const seen = new Set(), out = [];
+  const add = (tid, name, appid, ach) => { if (seen.has(tid)) return; seen.add(tid); out.push({ tid, name, appid, ach }); };
+  const hit = (name, tid) => name.toLowerCase().includes(q) || tid.toLowerCase().startsWith(q);
+  for (const g of GAMES) if (hit(g.name, g.title_id)) { const r = catRow(g.title_id); add(g.title_id, g.name, r ? r[2] : null, r ? r[3] : null); }
+  for (const r of PCDATA.catalog || []) { if (out.length >= 12) break; if (hit(r[1], r[0])) add(r[0], r[1], r[2], r[3]); }
+  return out.slice(0, 12);
+}
+function auShowGame() {
+  const g = AU.game;
+  $('#auGame').innerHTML = g ? `✓ <b>${esc(g.name)}</b> <span class="mono mute">${esc(g.tid)}</span>${g.appid && g.ach > 0 ? ' · ' + T('Steam list:', 'liste Steam :') + ' ' + g.ach + ' ' + T('achievements', 'succès') : ''}` : '';
+}
+$('#auQ').addEventListener('input', () => {
+  const hits = auGames($('#auQ').value);
+  $('#auHits').innerHTML = hits.map(h => `<div class="pcrow small" style="cursor:pointer" data-tid="${esc(h.tid)}"><b>${esc(h.name)}</b> <span class="mono mute">${esc(h.tid)}</span>${h.ach > 0 ? ' · Steam ' + h.ach : ''}</div>`).join('');
+});
+$('#auHits').addEventListener('click', (e) => {
+  const row = e.target.closest('[data-tid]'); if (!row) return;
+  const h = auGames($('#auQ').value).find(x => x.tid === row.dataset.tid) || { tid: row.dataset.tid, name: row.querySelector('b').textContent };
+  AU.game = h; $('#auHits').innerHTML = ''; $('#auQ').value = h.name; auShowGame();
+});
+['#auTid', '#auName'].forEach(s => $(s).addEventListener('input', () => {
+  const tid = $('#auTid').value.toUpperCase().replace(/[^0-9A-F]/g, '');
+  const r = catRow(tid);
+  AU.game = tid ? { tid, name: $('#auName').value.trim() || (BUILTIN[tid] && BUILTIN[tid].name) || (r && r[1]) || tid, appid: r ? r[2] : null, ach: r ? r[3] : null } : null;
+  auShowGame();
+}));
+async function auReadFiles(list) {
+  let files = [];
+  for (const f of list) {
+    const data = new Uint8Array(await f.arrayBuffer());
+    if (/\.zip$/i.test(f.name) && data[0] === 0x50 && data[1] === 0x4b) files.push(...E.stripCommonPrefix(await E.unzip(data)));
+    else files.push({ path: f.webkitRelativePath || f.name, data });
+  }
+  if (files.length > 1) files = E.stripCommonPrefix(files);
+  return files.filter(f => !/(^|\/)\.|\.DS_Store$/.test(f.path));
+}
+[['#auEarly', 'early', '#auEarlyInfo'], ['#auLate', 'late', '#auLateInfo']].forEach(([sel, key, info]) => $(sel).addEventListener('change', async (e) => {
+  const list = [...e.target.files]; e.target.value = ''; if (!list.length) return;
+  try {
+    AU[key] = await auReadFiles(list);
+    AU.all = null;   // picked by hand: back to the two saves
+    $(info).textContent = '✓ ' + AU[key].length + T(' file(s): ', ' fichier(s) : ') + AU[key].slice(0, 3).map(f => f.path).join(', ') + (AU[key].length > 3 ? '…' : '');
+  } catch (err) { $(info).textContent = T('Error: ', 'Erreur : ') + err.message; }
+}));
+
+// Readable names for generated achievements: "ShineData IsGet: 100" -> "Shine Data: 100"
+const GENERIC = new Set(['isget', 'value', 'values', 'status', 'flag', 'flags', 'key', 'data', 'playerdata', 'savedata', 'get', 'is', 'state', 'list', 'count', 'num']);
+function humanWords(s) { return String(s).replace(/\[[^\]]*\]/g, ' ').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').replace(/[_\-.]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+function humanName(name) {
+  const m = String(name).match(/^(.*?)(\s?:\s.*)?$/);
+  const segs = m[1].split(/[\s/]+/).filter(Boolean);
+  let keep = segs.filter(w => !GENERIC.has(w.toLowerCase().replace(/[^a-z]/g, '')));
+  if (!keep.length) keep = segs;
+  const words = humanWords(keep.slice(-2).join(' ')).split(' ').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1));
+  return (words.join(' ') || name) + (m[2] ? m[2].replace(/^\s?:\s/, SEP_UI) : '');
+}
+const SEP_UI = T(': ', ' : ');
+const PROGRESS = /count|collect|kill|defeat|beat|found|total|num|coin|money|gold|geo|gem|star|moon|shine|level|lvl|rank|xp|exp\b|score|win|victor|clear|complet|death|unlock|journal|grub|essence|ore|seal|relic|egg|fish|catch|caught|card|trophy|medal|badge|chapter|stage|world|floor|run|ascen|boss|enem|quest|mission|item|key/i;
+const MILESTONE = /kill|defeat|beat|slain|got[A-Z_]|has[A-Z_]|have[A-Z_]|found|obtain|unlock|complet|clear|finish|opened|rescu|saved|freed|learn|acquir|collected|visited|discover|reached|ending/;
+const NOT_PROGRESS = /cost|state|version|seed|time|timer|clock|date|pos|position|rot|angle|\bid\b|index|setting|option|volume|lang|camera|color|colour|scale|damage|health|hp\b|mp\b|speed|offset|last|prev|current|selected|equipped/i;
+function auPlaytime(name) {
+  return [
+    { id: 't_launch', name: T('First Steps', 'Premiers pas'), desc: T('Launch ', 'Lancer ') + name + T(' 5 times', ' 5 fois'), points: 5, rule: { type: 'launches', target: 5 } },
+    { id: 't_hours_5', name: T('Getting Started', 'Bien parti'), desc: T('Play ', 'Jouer à ') + name + T(' for 5 hours', ' pendant 5 heures'), points: 10, rule: { type: 'playtime_hours', target: 5 } },
+    { id: 't_hours_20', name: T('Dedicated', 'Assidu'), desc: T('Play ', 'Jouer à ') + name + T(' for 20 hours', ' pendant 20 heures'), points: 25, rule: { type: 'playtime_hours', target: 20 } },
+    { id: 't_hours_50', name: T('True Fan', 'Vrai fan'), desc: T('Play ', 'Jouer à ') + name + T(' for 50 hours', ' pendant 50 heures'), points: 50, rule: { type: 'playtime_hours', target: 50 } },
+  ];
+}
+$('#auRun').addEventListener('click', async () => {
+  const out = $('#auOut');
+  const say = (h) => { out.innerHTML = h; };
+  if (!AU.game || !/^[0-9A-F]{16}$/.test(AU.game.tid)) { say(`<div class="note">${T('Choose the game first (step 1).', 'Choisissez d\'abord le jeu (étape 1).')}</div>`); return; }
+  if (!AU.late && !AU.early) { say(`<div class="note">${T('Add at least the advanced save (step 2).', 'Ajoutez au moins la save avancée (étape 2).')}</div>`); return; }
+  if (S.caps.length && !AU.all && !confirm(T('This replaces the captures and the achievement list of your current session. Continue?', 'Cela remplace les captures et la liste de succès de votre session actuelle. Continuer ?'))) return;
+  const g = AU.game, log = [];
+  // session = these captures + an empty definition for this game
+  S.game = { title_id: g.tid, name: g.name, custom: !BUILTIN[g.tid] };
+  S.caps = []; S.def = null; S.diff = null; S.val = null; S.sel.clear(); S.target = '';
+  if (AU.all && AU.all.length) AU.all.forEach(c => S.caps.push({ id: nextId++, label: c.label, control: false, files: c.files }));
+  else {
+    if (AU.early) S.caps.push({ id: nextId++, label: T('Early save', 'Save du début'), control: false, files: AU.early });
+    if (AU.late) S.caps.push({ id: nextId++, label: T('Advanced save', 'Save avancée'), control: false, files: AU.late });
+  }
+  identCache = null; autoTarget(); renderGameSel(); renderCaps();
+  const id = currentIdent();
+  const d = ensureDef();
+  d.achievements = [];
+  log.push(`<dt>${T('Save file', 'Fichier de save')}</dt><dd class="mono">${esc(S.target || '?')}</dd><dt>Format</dt><dd>${esc(id ? id.format : '?')}</dd>`);
+  const readable = id && id.analyzable && id.reader;
+  let fromSteam = 0, fromDiff = 0;
+  // 1. Steam list: built in, else published on the website
+  let steam = null;
+  if (readable && g.appid && g.ach > 0) {
+    say(`<p class="small mute">${T('Loading the Steam list…', 'Chargement de la liste Steam…')}</p>`);
+    steam = (PCDATA.steam && PCDATA.steam[String(g.appid)]) || await fetchSteamList(g.appid);
+  }
+  if (steam) {
+    const last = S.caps[S.caps.length - 1];
+    const files = last.files.map(f => { let t = null; try { t = E.parseTree(f.data); } catch (e) { } return t ? { path: f.path, flat: E.flattenByml(t.tree), reader: t.reader } : null; }).filter(Boolean);
+    const st = files.length ? P.selfTracked(steam.achievements, files) : null;
+    let drafts = null, reader = null, saveFiles = null;
+    if (st) { drafts = st.drafts; reader = files.find(f => f.path === st.file).reader; saveFiles = [st.file]; }
+    else {
+      const trees = S.caps.map(c => bymlOf(targetData(c))).filter(x => x && x.flat);
+      if (trees.length) { drafts = P.draftRules(steam.achievements, trees[trees.length - 1].flat, trees.length > 1 ? trees[0].flat : null); reader = treeReader(); saveFiles = [S.target]; }
+    }
+    if (drafts) {
+      const gen = P.buildDefinition({ title_id: g.tid, name: g.name, reader, save_files: saveFiles, appid: g.appid }, drafts, { includeMaybe: !!st });
+      d.reader = reader; d.save_files = saveFiles; keepXor(d);
+      for (const a of gen.achievements) { a.id = uniqueId(a.id); d.achievements.push(a); fromSteam++; }
+      const sm = P.summary(drafts);
+      log.push(`<dt>Steam</dt><dd>${st ? T('the game records its own achievements: exact rules', 'le jeu enregistre ses propres succès : règles exactes') : sm.sure + ' ' + T('sure', 'sûr(s)') + ', ' + sm.maybe + ' ' + T('to check (left out, see tab 6)', 'à vérifier (laissés de côté, voir onglet 6)')} · ${sm.skip} ${T('not in the save', 'hors sauvegarde')}</dd>`);
+    }
+  } else if (g.appid && g.ach > 0 && readable) log.push(`<dt>Steam</dt><dd>${T('list not available yet', 'liste pas encore disponible')}</dd>`);
+  // 2. what changed between the two saves: collections and counters
+  if (readable && S.caps.length >= 2) {
+    runDiff();
+    if (S.diff) {
+      const snaps = S.diff.mode === 'byml' ? bymlAll().map(x => x.tree) : S.caps.map(targetData);
+      const list = E.autoAchievements(snaps, S.diff, { dict: S.dict, maxSingles: 2000 });
+      // the app reads every file of save_files with one reader and keeps the best value per rule, so the diff rules
+      // can join the Steam rules only when both use the same reader
+      const diffReader = S.diff.mode === 'binary' ? 'binary_le' : S.diff.mode === 'byml' ? treeReader() : (id.reader || 'gamedata_hash');
+      const compatible = !fromSteam || d.reader === diffReader;
+      if (compatible) {
+        d.reader = diffReader; keepXor(d);
+        d.save_files = [...new Set([...(fromSteam ? d.save_files || [] : []), ...(BUILTIN[g.tid] && BUILTIN[g.tid].reader === diffReader ? BUILTIN[g.tid].save_files : []), S.target])];
+      }
+      const same = (r) => d.achievements.some(x => JSON.stringify(x.rule) === JSON.stringify(r));
+      // counters: only those whose name looks like progress (kills, collectibles, money, levels…), never settings/states
+      const isCounter = (a) => a.rule.type === 'flag' && a.rule.target > 1;
+      const where = (a) => String(a.rule.path || (a.rule.paths || [])[0] || a.rule.name || a.desc || '');
+      const single = (a) => a.rule.type === 'flag' && a.rule.target === 1 && a.rule.path && !a.rule.paths;
+      const score = (a) => { const w = where(a).split('/').pop(); return (MILESTONE.test(w) ? 2 : 0) + (PROGRESS.test(w) ? 1 : 0) - (NOT_PROGRESS.test(w) || /talk|convo|seen|dialog|text|met\b|meet|hint|tutorial|prompt|check/i.test(w) ? 3 : 0); };
+      const pool = compatible ? list.filter(a => !same(a.rule) && (!isCounter(a) || (PROGRESS.test(where(a)) && !NOT_PROGRESS.test(where(a))) || S.diff.mode !== 'byml')) : [];
+      // single 0->1 flags: the 30 that look most like progress (a 100% save has hundreds)
+      const singles = pool.filter(single).map(a => [score(a), a]).filter(([sc]) => sc > 0).sort((x, y) => y[0] - x[0]).slice(0, 30).map(([, a]) => a);
+      const usable = pool.filter(a => !single(a)).concat(singles);
+      for (const a of usable.slice(0, 60)) {
+        const { group, auto, ...rest } = a;
+        rest.name = humanName(rest.name);
+        d.achievements.push(Object.assign({ id: uniqueId(slug(rest.name)) }, rest)); fromDiff++;
+      }
+      log.push(`<dt>${T('Changes', 'Changements')}</dt><dd>${S.diff.candidates.length} ${T('values changed', 'valeurs changées')} → ${fromDiff} ${T('achievements (collections, counters, milestones)', 'succès (collections, compteurs, étapes)')}</dd>`);
+    }
+  }
+  // 3. play time, always works
+  for (const a of auPlaytime(g.name)) if (!d.achievements.some(x => x.rule.type === a.rule.type && x.rule.target === a.rule.target)) d.achievements.push(Object.assign({}, a, { id: uniqueId(a.id) }));
+  if (!d.achievements.some(a => ['flag', 'count', 'sum', 'value'].includes(a.rule.type))) { d.reader = ''; d.save_files = []; delete d.xor_key; delete d.magic; }
+  const errs = E.validate(d);
+  const saveAch = d.achievements.filter(a => ['flag', 'count', 'sum', 'value'].includes(a.rule.type)).length;
+  // the same check as tab 5 on the advanced save
+  const ev = S.caps.length ? E.evaluate(d, S.caps[S.caps.length - 1].files, { fallback: targetFile(S.caps[S.caps.length - 1]) }).results : [];
+  const met = ev.filter(r => r && r.met && !r.skip).length;
+  persist();
+  let verdict;
+  if (!id || !id.analyzable) verdict = `<div class="note bad">${T('This save looks encrypted or compressed: TrophyNX cannot read it yet. Your list has the play-time achievements only. Sharing these saves privately helps add support for the game.', 'Cette sauvegarde semble chiffrée ou compressée : TrophyNX ne sait pas encore la lire. Votre liste n\'a que les succès de temps de jeu. Partager ces saves en privé aide à ajouter le jeu.')}</div>`;
+  else if (!saveAch) verdict = `<div class="note">${T('Nothing usable was found in the save (try a much more advanced save). Your list has the play-time achievements only.', 'Rien d\'exploitable trouvé dans la save (essayez une save bien plus avancée). Votre liste n\'a que les succès de temps de jeu.')}</div>`;
+  else verdict = `<div class="note ok">${saveAch} ${T('save achievements', 'succès de sauvegarde')} (${fromSteam} Steam, ${fromDiff} ${T('found in the changes', 'trouvés dans les changements')}) + ${T('play time', 'temps de jeu')}. ${met} ${T('already unlocked by your advanced save.', 'déjà débloqués par votre save avancée.')}</div>`;
+  say(`${verdict}<dl class="kv small">${log.join('')}</dl>
+    ${errs.length ? `<div class="note bad">${errs.slice(0, 5).map(esc).join('<br>')}</div>` : ''}
+    <p class="small mute">${T('Names are guessed from the save: check and rename them in tab 5 before sharing. Names from Steam are the official ones.', 'Les noms sont devinés d\'après la save : vérifiez-les et renommez-les dans l\'onglet 5 avant de partager. Les noms venant de Steam sont les officiels.')}</p>
+    <div class="row"><button class="btn pri fix" id="auReview">${T('Review (tab 5)', 'Vérifier (onglet 5)')}</button><button class="btn fix" id="auDl">${T('Download', 'Télécharger')}</button><button class="btn fix" id="auShare">${T('🌐 Share', '🌐 Partager')}</button></div>`);
+  $('#auReview').onclick = () => showTab('ach');
+  $('#auDl').onclick = () => $('#dlJson').click();
+  $('#auShare').onclick = () => $('#shareGh').click();
+});
+
+// ---------------------------------------------------------------- captures from the Switch (Wi-Fi share)
+// When TrophyNX's "Share over Wi-Fi" screen serves this page, captures.json lists the saves the live
+// module copied each time a recorded game closed. Pick some, load them as captures (and into ⚡ Auto).
+const NX = { games: [], g: null, sel: new Set(), files: new Set(), paths: [] };
+const NX_IMG = /\.(jpe?g|png|bmp|dds|webp|gif)$/i;
+function nxLabel(g, c) {
+  const i = g.captures.indexOf(c);
+  const cum = g.captures.slice(0, i + 1).reduce((a, x) => a + (x.session_minutes || 0), 0);
+  const d = new Date((c.time || 0) * 1000);
+  return '#' + (i + 1) + ' · ' + d.toLocaleString(LOC, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) +
+    ' · ' + T('session ', 'session ') + (c.session_minutes || 0) + ' min · ' + T('total ', 'total ') + cum + ' min';
+}
+async function nxDetect() {
+  if (location.protocol !== 'http:') return;
+  try {
+    const r = await fetch('captures.json', { cache: 'no-store' });
+    if (!r.ok) return;
+    const j = await r.json();
+    NX.games = (j.games || []).filter(g => g.captures && g.captures.length);
+  } catch (e) { return; }
+  $('#nxPanel').style.display = '';
+  if (!NX.games.length) {
+    $('#nxPanel').innerHTML = `<h2>📡 ${T('From your Switch', 'Depuis votre Switch')}</h2><div class="note">${T('No capture on the console yet. In TrophyNX: select a game, ZR, A (start recording). Play, then close the game (HOME, X): each close adds a capture. Reload this page afterwards.', 'Aucune capture sur la console pour l\'instant. Dans TrophyNX : choisissez un jeu, ZR, A (activer l\'enregistrement). Jouez puis fermez le jeu (HOME, X) : chaque fermeture ajoute une capture. Rechargez ensuite cette page.')}</div>`;
+    return;
+  }
+  nxPick(NX.games[0].title_id);
+}
+function nxPick(tid) {
+  const g = NX.g = NX.games.find(x => x.title_id === tid);
+  const caps = g.captures, n = caps.length, k = Math.min(6, n);
+  NX.sel = new Set();
+  for (let i = 0; i < k; i++) NX.sel.add(caps[Math.round(i * (n - 1) / Math.max(1, k - 1))].stamp);   // first, last, evenly spaced
+  const sizes = new Map();
+  caps.forEach(c => c.files.forEach(f => sizes.set(f.path, Math.max(sizes.get(f.path) || 0, f.size))));
+  NX.paths = [...sizes].sort((a, b) => a[0].localeCompare(b[0]));
+  const plain = NX.paths.filter(([p]) => !NX_IMG.test(p));
+  NX.files = new Set((plain.length ? plain : NX.paths).map(x => x[0]));
+  nxRender();
+}
+function nxSelBytes() {
+  return NX.g.captures.filter(c => NX.sel.has(c.stamp)).reduce((a, c) => a + c.files.filter(f => NX.files.has(f.path)).reduce((b, f) => b + f.size, 0), 0);
+}
+function nxRender(status) {
+  const g = NX.g, bytes = nxSelBytes();
+  $('#nxPanel').innerHTML = `<h2>📡 ${T('From your Switch', 'Depuis votre Switch')}</h2>
+    ${NX.games.length > 1 ? `<select id="nxGame">${NX.games.map(x => `<option value="${esc(x.title_id)}"${x === g ? ' selected' : ''}>${esc(x.name)} (${x.captures.length})</option>`).join('')}</select>` : `<p><b>${esc(g.name)}</b> <span class="mono mute">${esc(g.title_id)}</span></p>`}
+    <p class="small mute">${T('One capture per closed play session. Pick the ones to compare (first and last at least):', 'Une capture par session de jeu fermée. Choisissez celles à comparer (au moins la première et la dernière) :')}</p>
+    <div id="nxCaps">${g.captures.map(c => `<label class="small" style="display:flex;gap:6px;align-items:center;color:var(--text)"><input type="checkbox" data-stamp="${esc(c.stamp)}"${NX.sel.has(c.stamp) ? ' checked' : ''}>${esc(nxLabel(g, c))} <span class="mute">· ${fmtBytes(c.bytes || 0)}</span></label>`).join('')}</div>
+    <div class="chips"><span class="chip" id="nxAll">${T('All', 'Toutes')}</span><span class="chip" id="nxNone">${T('None', 'Aucune')}</span></div>
+    <details><summary>${T('Files', 'Fichiers')} (${NX.files.size}/${NX.paths.length})</summary><div id="nxFiles">${NX.paths.map(([p, sz]) => `<label class="small mono" style="display:flex;gap:6px;align-items:center;color:var(--text)"><input type="checkbox" data-path="${esc(p)}"${NX.files.has(p) ? ' checked' : ''}>${esc(p)} <span class="mute">${fmtBytes(sz)}</span></label>`).join('')}</div>
+      <p class="small mute">${T('Pictures are left out by default: they are rarely progress.', 'Les images sont exclues par défaut : elles reflètent rarement la progression.')}</p></details>
+    <div class="row" style="margin-top:10px"><button class="btn pri fix" id="nxLoad">${T('Load', 'Charger')} ${NX.sel.size} ${T('capture(s)', 'capture(s)')} · ${fmtBytes(bytes)}</button>
+      <button class="btn fix" id="nxZip">${T('Download .zip', 'Télécharger le .zip')}</button></div>
+    ${bytes > 150 * 1048576 ? `<div class="note">${T('That is a lot of data for a phone: select fewer captures or files.', 'Beaucoup de données pour un téléphone : sélectionnez moins de captures ou de fichiers.')}</div>` : ''}
+    <div class="small mute" id="nxStatus">${status || T('The .zip is for sharing the saves (e.g. on a GitHub issue).', 'Le .zip sert à partager les saves (ex. sur une issue GitHub).')}</div>`;
+}
+$('#nxPanel').addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.id === 'nxGame') return nxPick(t.value);
+  if (t.dataset.stamp) { t.checked ? NX.sel.add(t.dataset.stamp) : NX.sel.delete(t.dataset.stamp); }
+  if (t.dataset.path) { t.checked ? NX.files.add(t.dataset.path) : NX.files.delete(t.dataset.path); }
+  const open = $('#nxPanel details') && $('#nxPanel details').open;
+  nxRender();
+  if (open) $('#nxPanel details').open = true;
+});
+async function nxFetch() {
+  const g = NX.g, caps = g.captures.filter(c => NX.sel.has(c.stamp));
+  const total = caps.reduce((a, c) => a + c.files.filter(f => NX.files.has(f.path)).length, 0);
+  let done = 0;
+  const out = [];
+  for (const c of caps) {
+    const files = [];
+    for (const f of c.files) {
+      if (!NX.files.has(f.path)) continue;
+      const url = 'c/' + g.title_id + '/' + encodeURIComponent(c.stamp) + '/' + f.path.split('/').map(encodeURIComponent).join('/');
+      const r = await fetch(url, { cache: 'no-store' });
+      if (!r.ok) throw new Error(f.path + ': HTTP ' + r.status);
+      files.push({ path: f.path, data: new Uint8Array(await r.arrayBuffer()) });
+      $('#nxStatus').textContent = T('Downloading from the Switch… ', 'Téléchargement depuis la Switch… ') + (++done) + ' / ' + total;
+    }
+    out.push({ c, label: nxLabel(g, c), files });
+  }
+  return out;
+}
+$('#nxPanel').addEventListener('click', async (e) => {
+  const id = e.target.closest('button,.chip') && e.target.closest('button,.chip').id;
+  if (id === 'nxAll') { NX.sel = new Set(NX.g.captures.map(c => c.stamp)); return nxRender(); }
+  if (id === 'nxNone') { NX.sel.clear(); return nxRender(); }
+  if (id !== 'nxLoad' && id !== 'nxZip') return;
+  if (!NX.sel.size || !NX.files.size) { toast(T('Select at least one capture and one file', 'Sélectionnez au moins une capture et un fichier')); return; }
+  const g = NX.g;
+  let got;
+  try { got = await nxFetch(); } catch (err) { nxRender('<span style="color:var(--bad)">' + esc(T('Error: ', 'Erreur : ') + err.message) + '</span> ' + T('Is the share screen still open on the Switch?', 'L\'écran de partage est-il toujours ouvert sur la Switch ?')); return; }
+  if (id === 'nxZip') {
+    const files = got.flatMap(x => x.files.map(f => ({ path: x.c.stamp + '/' + f.path, data: f.data })));
+    const info = { title_id: g.title_id, name: g.name, captures: got.map(x => ({ stamp: x.c.stamp, time: x.c.time, session_minutes: x.c.session_minutes, label: x.label })) };
+    files.push({ path: 'captures.json', data: new TextEncoder().encode(JSON.stringify(info, null, 1)) });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([E.zipStore(files)], { type: 'application/zip' }));
+    a.download = (g.name || g.title_id).replace(/[^\w\- ]+/g, '').trim() + ' captures.zip';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    nxRender(T('Zip ready: ', 'Zip prêt : ') + got.length + T(' capture(s).', ' capture(s).'));
+    return;
+  }
+  if (S.caps.length && !confirm(T('This replaces the captures of your current session. Continue?', 'Cela remplace les captures de votre session actuelle. Continuer ?'))) { nxRender(); return; }
+  S.game = { title_id: g.title_id, name: g.name, custom: !BUILTIN[g.title_id] };
+  S.caps = got.map(x => ({ id: nextId++, label: x.label, control: false, files: x.files }));
+  S.def = null; S.diff = null; S.val = null; S.sel.clear(); S.target = '';
+  identCache = null; autoTarget(); renderGameSel(); renderCaps(); persist();
+  // ⚡ Auto: same game, every loaded capture
+  const r = catRow(g.title_id);
+  AU.game = { tid: g.title_id, name: g.name, appid: r ? r[2] : null, ach: r ? r[3] : null };
+  $('#auQ').value = g.name; auShowGame();
+  AU.all = got.map(x => ({ label: x.label, files: x.files }));
+  AU.early = got[0].files; AU.late = got[got.length - 1].files;
+  $('#auEarlyInfo').textContent = '✓ ' + T('from the Switch: ', 'depuis la Switch : ') + got[0].label;
+  $('#auLateInfo').textContent = '✓ ' + T('from the Switch: ', 'depuis la Switch : ') + got[got.length - 1].label + (got.length > 2 ? ' (+' + (got.length - 2) + T(' in between)', ' entre les deux)') : '');
+  nxRender(T('Loaded ', 'Chargé : ') + got.length + T(' capture(s). Next: ⚡ Auto, or 3. Differences.', ' capture(s). Ensuite : ⚡ Auto, ou 3. Différences.'));
+  toast(got.length + T(' capture(s) loaded', ' capture(s) chargée(s)'));
+});
+
+// ---------------------------------------------------------------- boot
+(async () => {
+  renderGameSel(); renderCaps();
+  await DB.open();
+  const s = await DB.get('session');
+  if (s && s.caps) {
+    S.game = s.game || S.game; S.caps = s.caps; S.target = s.target || ''; S.def = s.def || null; S.dict = new Map(s.dict || []);
+    nextId = Math.max(0, ...S.caps.map(c => c.id)) + 1;
+    renderGameSel(); renderCaps();
+    if (S.caps.length) toast(T('Previous session restored', 'Session précédente restaurée'));
+  }
+  nxDetect();
+  if (window.claude && claude.use) {
+    claude.use('downloads').then(d => { downloads = d; }).catch(() => {});
+    claude.use('sample').then(sm => { sample = sm; if (sm) $('#askClaude').style.display = ''; }).catch(() => {});
+  }
+})();
+})();
+</script>
+</body>
+</html>

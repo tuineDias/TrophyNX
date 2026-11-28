@@ -1,0 +1,152 @@
+{
+ "title_id": "0100F28011892000",
+ "name": "Overcooked! All You Can Eat",
+ "reader": "json",
+ "save_files": [
+  "meta",
+  "CampaignSave0",
+  "CampaignSave1",
+  "CampaignSave2",
+  "DLC100CAMPAIGNSAVE0",
+  "DLC100CAMPAIGNSAVE1",
+  "DLC100CAMPAIGNSAVE2"
+ ],
+ "_note": "From issue #85 (one early save). Every file is {m_Keys: [...], m_Entries: [{m_JSON: \"<JSON text>\"}]}: paths use [@m_Keys=X] and go into the m_JSON text. meta holds the game's own counters (S_BinnedItemCount_V_8...); CampaignSave* = Overcooked! 2, DLC100CAMPAIGNSAVE* = Overcooked! 1, each Level_N entry a {m_Key: [...], m_Value: [...]} pair of lists (Completed, ScoreStars...). Level ids are not named, so the campaign-ending and world achievements are left out; so are emotes, fast tickets and recipes in order (meaning of the counters not certain from one save).",
+ "achievements": [
+  {
+   "id": "t_launch",
+   "name": "Order Up!",
+   "desc": "Launch the game 3 times",
+   "points": 10,
+   "rule": {
+    "type": "launches",
+    "target": 3
+   }
+  },
+  {
+   "id": "t_hours_5",
+   "name": "Kitchen Veteran",
+   "desc": "Play for 5 hours",
+   "points": 25,
+   "rule": {
+    "type": "playtime_hours",
+    "target": 5
+   }
+  },
+  {
+   "id": "levels_10",
+   "name": "Line Cook",
+   "desc": "Complete 10 levels in a campaign",
+   "points": 10,
+   "rule": {
+    "type": "count",
+    "path": "m_Entries[*]/m_JSON/m_Value[@m_Key=Completed]",
+    "target": 10
+   }
+  },
+  {
+   "id": "levels_25",
+   "name": "Sous Chef",
+   "desc": "Complete 25 levels in a campaign",
+   "points": 25,
+   "rule": {
+    "type": "count",
+    "path": "m_Entries[*]/m_JSON/m_Value[@m_Key=Completed]",
+    "target": 25
+   }
+  },
+  {
+   "id": "stars_20",
+   "name": "Rising Star",
+   "desc": "Earn 20 stars in a campaign",
+   "points": 10,
+   "rule": {
+    "type": "sum",
+    "path": "m_Entries[*]/m_JSON/m_Value[@m_Key=ScoreStars]",
+    "target": 20
+   }
+  },
+  {
+   "id": "stars_60",
+   "name": "Star Chef",
+   "desc": "Earn 60 stars in a campaign",
+   "points": 25,
+   "rule": {
+    "type": "sum",
+    "path": "m_Entries[*]/m_JSON/m_Value[@m_Key=ScoreStars]",
+    "target": 60
+   }
+  },
+  {
+   "id": "stars_100",
+   "name": "Michelin Material",
+   "desc": "Earn 100 stars in a campaign",
+   "points": 50,
+   "rule": {
+    "type": "sum",
+    "path": "m_Entries[*]/m_JSON/m_Value[@m_Key=ScoreStars]",
+    "target": 100
+   }
+  },
+  {
+   "id": "bangers_and_trash",
+   "name": "Bangers and Trash",
+   "desc": "Put 99 items in the bin",
+   "points": 10,
+   "rule": {
+    "type": "flag",
+    "path": "m_Entries[@m_Keys=S_BinnedItemCount_V_8]/m_JSON/m_Value",
+    "target": 99
+   },
+   "steam": "Put 99 items in the bin"
+  },
+  {
+   "id": "its_raaw",
+   "name": "It's RAAW",
+   "desc": "Deliver a wrong dish 10 times",
+   "points": 10,
+   "rule": {
+    "type": "flag",
+    "path": "m_Entries[@m_Keys=S_WrongDishesDelivered_V_13]/m_JSON/m_Value",
+    "target": 10
+   },
+   "steam": "Deliver a wrong dish 'X' amount of times"
+  },
+  {
+   "id": "careful_driver",
+   "name": "Careful Driver",
+   "desc": "Run over Unbread 10 times",
+   "points": 10,
+   "rule": {
+    "type": "flag",
+    "path": "m_Entries[@m_Keys=S_UnbreadRanOver_V_11]/m_JSON/m_Value",
+    "target": 10
+   },
+   "steam": "Run over Unbread 'X' amount of times"
+  },
+  {
+   "id": "back_in_my_day",
+   "name": "Back in my day...",
+   "desc": "Attempt to throw something in Overcooked!",
+   "points": 5,
+   "rule": {
+    "type": "flag",
+    "path": "m_Entries[@m_Keys=S_ThrowAttemptsInOC1_V_16]/m_JSON/m_Value",
+    "target": 1
+   },
+   "steam": "Attempt to throw something in Overcooked!"
+  },
+  {
+   "id": "its_cold",
+   "name": "It's COLD",
+   "desc": "Keep a finished meal 30 seconds before serving it",
+   "points": 10,
+   "rule": {
+    "type": "flag",
+    "path": "m_Entries[@m_Keys=S_ColdMealsServed_V_19]/m_JSON/m_Value",
+    "target": 1
+   },
+   "steam": "Keep a finished meal 30 seconds before serving it"
+  }
+ ]
+}

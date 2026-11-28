@@ -1,0 +1,63 @@
+name: Build TrophyNX
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build (devkitPro)
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkita64:latest
+      options: --user root
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        run: |
+          dkp-pacman -Sy --noconfirm \
+            switch-dev \
+            libnx \
+            devkitarm-runtime \
+            make \
+            git
+
+      - name: Build app (TrophyNX.nro)
+        run: |
+          make -j$(nproc)
+
+      - name: Build sysmodule (sys-trophynx.nsp)
+        run: |
+          cd sysmodule
+          ./make_data.sh
+          make -j$(nproc)
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: TrophyNX-build
+          path: |
+            TrophyNX.nro
+            TrophyNX.nacp
+            TrophyNX.elf
+            sysmodule/sys-trophynx.nsp
+            sysmodule/sys-trophynx.nso
+            sysmodule/sys-trophynx.npdm
+            sysmodule/sys-trophynx.elf
+          retention-days: 30
+
+      - name: Create release (on tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            TrophyNX.nro
+            sysmodule/sys-trophynx.nsp
+          draft: false
+          prerelease: false

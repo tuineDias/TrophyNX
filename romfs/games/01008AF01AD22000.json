@@ -1,0 +1,110 @@
+{
+ "title_id": "01008AF01AD22000",
+ "name": "SpongeBob SquarePants: The Patrick Star Game",
+ "reader": "json",
+ "save_files": [
+  "game"
+ ],
+ "_note": "From issue #63 (one early save). \"game\" is JSON: missions by id with their tasks (completed), sandDollars, cvBools/cvInts story flags. Only the Steam achievements that match a whole mission are used; the other mission ids are not in this save yet.",
+ "achievements": [
+  {
+   "id": "t_launch",
+   "name": "Best Day Ever",
+   "desc": "Launch the game 3 times",
+   "points": 10,
+   "rule": {
+    "type": "launches",
+    "target": 3
+   }
+  },
+  {
+   "id": "ach001",
+   "name": "Sunday in the Park with Gary",
+   "desc": "Play with Gary at the park",
+   "points": 10,
+   "rule": {
+    "type": "count",
+    "path": "missions[id=sundayintheparkwithgary]/tasks[*]/completed",
+    "target": 6
+   },
+   "steam": "ach001"
+  },
+  {
+   "id": "ach010",
+   "name": "The Artist Within",
+   "desc": "Beat Squidward in all of the art show competitions",
+   "points": 25,
+   "rule": {
+    "type": "count",
+    "path": "missions[id=artshow]/tasks[*]/completed",
+    "target": 3
+   },
+   "steam": "ach010"
+  },
+  {
+   "id": "ach006",
+   "name": "Treasonous Treasure",
+   "desc": "Return all of the Treasure Chests to Plankton",
+   "points": 25,
+   "rule": {
+    "type": "flag",
+    "path": "missions[id=TreasureForPlankton]/tasks[id=TreasureGiven_30]/completed"
+   },
+   "steam": "ach006"
+  },
+  {
+   "id": "race_1st",
+   "name": "Boating License",
+   "desc": "Win first place in the Downtown race",
+   "points": 10,
+   "rule": {
+    "type": "flag",
+    "path": "missions[id=Racing_Downtown]/tasks[id=Dt_1stPlace]/completed"
+   }
+  },
+  {
+   "id": "tasks_15",
+   "name": "Busy Starfish",
+   "desc": "Complete 15 mission tasks",
+   "points": 10,
+   "rule": {
+    "type": "count",
+    "path": "missions[*]/tasks[*]/completed",
+    "target": 15
+   }
+  },
+  {
+   "id": "tasks_50",
+   "name": "Patrick Star, Star Employee",
+   "desc": "Complete 50 mission tasks",
+   "points": 25,
+   "rule": {
+    "type": "count",
+    "path": "missions[*]/tasks[*]/completed",
+    "target": 50
+   }
+  },
+  {
+   "id": "sand_500",
+   "name": "Spare Change",
+   "desc": "Hold 500 sand dollars",
+   "points": 10,
+   "rule": {
+    "type": "flag",
+    "path": "sandDollars",
+    "target": 500
+   }
+  },
+  {
+   "id": "sand_2000",
+   "name": "Krusty Fortune",
+   "desc": "Hold 2000 sand dollars",
+   "points": 25,
+   "rule": {
+    "type": "flag",
+    "path": "sandDollars",
+    "target": 2000
+   }
+  }
+ ]
+}

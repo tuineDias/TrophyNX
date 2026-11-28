@@ -1,0 +1,104 @@
+{
+ "title_id": "0100DE501433A000",
+ "name": "Tetris Effect: Connected",
+ "reader": "gvas",
+ "save_files": [
+  "GAME"
+ ],
+ "_note": "From issue #62 (one save, player level 6). GAME/GameRecord has PlayerLevel, TotalPlaySeconds, the unlocked game modes and UnlockAchievements (the game's own ids: 115, 140 here, mapping unknown); StatsData is an unnamed 343-value array, so the line / T-Spin / Zone counters are left out.",
+ "achievements": [
+  {
+   "id": "t_launch",
+   "name": "Effect Seeker",
+   "desc": "Launch the game 3 times",
+   "points": 10,
+   "rule": {
+    "type": "launches",
+    "target": 3
+   }
+  },
+  {
+   "id": "tr01",
+   "name": "Certified Apprentice",
+   "desc": "Achieve Player Level 10.",
+   "points": 10,
+   "rule": {
+    "type": "flag",
+    "path": "GameRecord/PlayerLevel_56_F9351E164891F4D2B03793931132A6B3",
+    "target": 10
+   },
+   "steam": "TR01"
+  },
+  {
+   "id": "tr02",
+   "name": "Certified Expert",
+   "desc": "Achieve Player Level 30.",
+   "points": 25,
+   "rule": {
+    "type": "flag",
+    "path": "GameRecord/PlayerLevel_56_F9351E164891F4D2B03793931132A6B3",
+    "target": 30
+   },
+   "steam": "TR02"
+  },
+  {
+   "id": "tr03",
+   "name": "Certified Master",
+   "desc": "Achieve Player Level 50.",
+   "points": 50,
+   "rule": {
+    "type": "flag",
+    "path": "GameRecord/PlayerLevel_56_F9351E164891F4D2B03793931132A6B3",
+    "target": 50
+   },
+   "steam": "TR03"
+  },
+  {
+   "id": "tr04",
+   "name": "Certified Grand Master",
+   "desc": "Achieve Player Level 100.",
+   "points": 100,
+   "rule": {
+    "type": "flag",
+    "path": "GameRecord/PlayerLevel_56_F9351E164891F4D2B03793931132A6B3",
+    "target": 100
+   },
+   "steam": "TR04"
+  },
+  {
+   "id": "level_5",
+   "name": "Getting the Feel",
+   "desc": "Achieve Player Level 5",
+   "points": 5,
+   "rule": {
+    "type": "flag",
+    "path": "GameRecord/PlayerLevel_56_F9351E164891F4D2B03793931132A6B3",
+    "target": 5
+   }
+  },
+  {
+   "id": "play_5h",
+   "name": "Lost in the Zone",
+   "desc": "Play for 5 hours (in-game clock)",
+   "points": 25,
+   "rule": {
+    "type": "flag",
+    "path": "GameRecord/TotalPlaySeconds_63_F06A6AFD47550AE373A51DAA8130DE38",
+    "target": 18000,
+    "divisor": 3600,
+    "show_progress": true
+   }
+  },
+  {
+   "id": "modes_25",
+   "name": "Mode Explorer",
+   "desc": "Unlock 25 game modes",
+   "points": 25,
+   "rule": {
+    "type": "count",
+    "path": "GameRecord/UnlockGameModes_81_CAFD516D47FD9AD3C312B0AB970209C5[*]",
+    "target": 25
+   }
+  }
+ ]
+}

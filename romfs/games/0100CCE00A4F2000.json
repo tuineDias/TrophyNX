@@ -1,0 +1,156 @@
+{
+ "title_id": "0100CCE00A4F2000",
+ "name": "Reigns: Kings & Queens",
+ "reader": "json",
+ "save_files": [
+  "Reigns"
+ ],
+ "_note": "From issue #83 (one save of Reigns; Her Majesty's save was not in it). \"Reigns\" is JSON {m_itemList: [{key, value}]}; reigns_stat_save and reigns_save are base64 .NET BinaryFormatter data, read by paths that go into the value. reigns_stat_save: seenendcards (deaths and endings seen), seenbearers, seencards. reigns_save: reigns (every past reign: endCard, isDead, start, end), variables (var 7 = current year). The year-length achievements (Elder, Mummy, Shooting star) would need end - start, which a rule cannot compute; All the cards / characters have no known total.",
+ "achievements": [
+  {
+   "id": "t_launch",
+   "name": "Long Live the King",
+   "desc": "Launch the game 3 times",
+   "points": 10,
+   "rule": {
+    "type": "launches",
+    "target": 3
+   }
+  },
+  {
+   "id": "deaths_5",
+   "name": "Royal Turnover",
+   "desc": "See 5 different deaths",
+   "points": 10,
+   "rule": {
+    "type": "count",
+    "path": "m_itemList[key=reigns_stat_save]/value/seenendcards[*]",
+    "target": 5
+   }
+  },
+  {
+   "id": "deaths_15",
+   "name": "Morbid Curiosity",
+   "desc": "See 15 different deaths",
+   "points": 25,
+   "rule": {
+    "type": "count",
+    "path": "m_itemList[key=reigns_stat_save]/value/seenendcards[*]",
+    "target": 15
+   }
+  },
+  {
+   "id": "alldeaths",
+   "name": "All the deaths",
+   "desc": "Suffer all the deaths",
+   "points": 50,
+   "steam": "alldeaths",
+   "rule": {
+    "type": "count",
+    "path": "m_itemList[key=reigns_stat_save]/value/seenendcards[*]",
+    "target": 26
+   }
+  },
+  {
+   "id": "bearers_25",
+   "name": "Full Court",
+   "desc": "Meet 25 characters",
+   "points": 10,
+   "rule": {
+    "type": "count",
+    "path": "m_itemList[key=reigns_stat_save]/value/seenbearers[*]",
+    "target": 25
+   }
+  },
+  {
+   "id": "cards_250",
+   "name": "Well Read",
+   "desc": "Read 250 different cards",
+   "points": 10,
+   "rule": {
+    "type": "count",
+    "path": "m_itemList[key=reigns_stat_save]/value/seencards[*]",
+    "target": 250
+   }
+  },
+  {
+   "id": "cards_500",
+   "name": "Royal Archivist",
+   "desc": "Read 500 different cards",
+   "points": 25,
+   "rule": {
+    "type": "count",
+    "path": "m_itemList[key=reigns_stat_save]/value/seencards[*]",
+    "target": 500
+   }
+  },
+  {
+   "id": "reigns_10",
+   "name": "Dynasty",
+   "desc": "Reign 10 times",
+   "points": 10,
+   "rule": {
+    "type": "count",
+    "path": "m_itemList[key=reigns_save]/value/reigns[*]/isDead",
+    "target": 10
+   }
+  },
+  {
+   "id": "over100deaths",
+   "name": "Hecatomb",
+   "desc": "Suffer more than a 100 deaths",
+   "points": 50,
+   "steam": "over100deaths",
+   "rule": {
+    "type": "count",
+    "path": "m_itemList[key=reigns_save]/value/reigns[*]/isDead",
+    "target": 101
+   }
+  },
+  {
+   "id": "millenium",
+   "name": "Millenium",
+   "desc": "Reach year 2000",
+   "points": 50,
+   "steam": "millenium",
+   "rule": {
+    "type": "flag",
+    "path": "m_itemList[key=reigns_save]/value/variables[var=7]/val",
+    "target": 2000
+   }
+  },
+  {
+   "id": "final_loop",
+   "name": "The End n°1",
+   "desc": "Trapped in an endless middle-age",
+   "points": 50,
+   "steam": "final_loop",
+   "rule": {
+    "type": "flag",
+    "path": "m_itemList[key=reigns_stat_save]/value/seenendcards[=final_loop]"
+   }
+  },
+  {
+   "id": "final_hell",
+   "name": "The End n°2",
+   "desc": "Rot in hell for eternity",
+   "points": 50,
+   "steam": "final_hell",
+   "rule": {
+    "type": "flag",
+    "path": "m_itemList[key=reigns_stat_save]/value/seenendcards[=final_hell]"
+   }
+  },
+  {
+   "id": "final_free",
+   "name": "The End n°3",
+   "desc": "Trick the Devil",
+   "points": 50,
+   "steam": "final_free",
+   "rule": {
+    "type": "flag",
+    "path": "m_itemList[key=reigns_stat_save]/value/seenendcards[=final_free]"
+   }
+  }
+ ]
+}

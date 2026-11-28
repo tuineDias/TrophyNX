@@ -1,0 +1,435 @@
+{
+ "title_id": "0100DA201EBF8000",
+ "name": "Disney Epic Mickey: Rebrushed",
+ "reader": "gvas",
+ "save_files": [
+  "Slot0_AutoSave0",
+  "Slot1_AutoSave0",
+  "Slot2_AutoSave0"
+ ],
+ "_note": "From issue #101 (two early saves). PersistentData/AchievementProgress is the game's own list of {Key: {TagName: <Steam API name>}, Value: progress} (1 for a done one-off, a count otherwise), read with [Key.TagName=...]. Left out: achievements whose goal count is not in their description (Tentacular, Battle Ready, Faulty Machinery, Gilded, Street Cleaner) and the three that need everything (Mousetastic, An Epic Journey, Out of my way).",
+ "achievements": [
+  {
+   "id": "t_launch",
+   "name": "Welcome to Wasteland",
+   "desc": "Launch the game 3 times",
+   "points": 10,
+   "rule": {
+    "type": "launches",
+    "target": 3
+   }
+  },
+  {
+   "id": "t_hours_5",
+   "name": "Brush Up",
+   "desc": "Play for 5 hours",
+   "points": 10,
+   "rule": {
+    "type": "playtime_hours",
+    "target": 5
+   }
+  },
+  {
+   "id": "full_of_beans",
+   "name": "Full of Beans",
+   "desc": "Complete the first side-scrolling level",
+   "points": 15,
+   "steam": "Achievements.FullOfBeans",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.FullOfBeans]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "small_world",
+   "name": "Small World",
+   "desc": "Paint or Thin the mad Clock Tower",
+   "points": 15,
+   "steam": "Achievements.SmallWorld",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.SmallWorld]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "hoarder",
+   "name": "Collector",
+   "desc": "Repair the Mickeyjunk Mountain projector",
+   "points": 15,
+   "steam": "Achievements.Hoarder",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.Hoarder]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "world_of_tomorrow",
+   "name": "World of Tomorrow",
+   "desc": "Repair the Tomorrow City Projector",
+   "points": 15,
+   "steam": "Achievements.WorldOfTomorrow",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.WorldOfTomorrow]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "spin_to_win",
+   "name": "Spin to Win!",
+   "desc": "Paint or Thin Petetronic",
+   "points": 15,
+   "steam": "Achievements.SpinToWin",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.SpinToWin]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "oh_the_cleverness_of_me",
+   "name": "Oh, the cleverness of me!",
+   "desc": "Repair the Pirates of the Wasteland projector",
+   "points": 15,
+   "steam": "Achievements.OhTheClevernessOfMe",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.OhTheClevernessOfMe]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "tick_tock",
+   "name": "Tick-Tock",
+   "desc": "Paint or Thin the animatronic Captain Hook",
+   "points": 15,
+   "steam": "Achievements.TickTock",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.TickTock]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "show_us_the_way_back",
+   "name": "Awaken the Spirits",
+   "desc": "Repair the Lonesome Manor projector",
+   "points": 15,
+   "steam": "Achievements.ShowUsTheWayBack",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.ShowUsTheWayBack]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "caboom",
+   "name": "Kaboom!",
+   "desc": "Thwart the Mad Doctor's plans",
+   "points": 15,
+   "steam": "Achievements.Caboom",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.Caboom]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "shadow_of_the_blot",
+   "name": "Shadow of the Blot",
+   "desc": "Defeat the Shadow Blot atop Mickeyjunk Mountain",
+   "points": 50,
+   "steam": "Achievements.ShadowOfTheBlot",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.ShadowOfTheBlot]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "happy_endings",
+   "name": "Escape Wasteland",
+   "desc": "Escape the inside of the Blot and save Wasteland",
+   "points": 50,
+   "steam": "Achievements.HappyEndings",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.HappyEndings]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "mickanically_gifted",
+   "name": "Mickanically Gifted",
+   "desc": "Repair 3 rides in the Gremlin Village region",
+   "points": 10,
+   "steam": "Achievements.MickanicallyGifted",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.MickanicallyGifted]/Value",
+    "target": 3
+   }
+  },
+  {
+   "id": "photo_op",
+   "name": "Photo Op",
+   "desc": "Use Photo Mode and save a favourite photo",
+   "points": 15,
+   "steam": "Achievements.PhotoOp",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.PhotoOp]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "gawrsh",
+   "name": "Gawrsh!",
+   "desc": "Fully restore Animatronic Goofy",
+   "points": 15,
+   "steam": "Achievements.Gawrsh",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.Gawrsh]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "oh_goody_goody",
+   "name": "Oh, goody goody!",
+   "desc": "Fully restore Animatronic Daisy",
+   "points": 15,
+   "steam": "Achievements.OhGoodyGoody",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.OhGoodyGoody]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "aw_phooey",
+   "name": "Aw, phooey!",
+   "desc": "Fully restore Animatronic Donald",
+   "points": 15,
+   "steam": "Achievements.AwPhooey",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.AwPhooey]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "heavy_hitter",
+   "name": "Heavy Hitter",
+   "desc": "Unlock the Anvil Sketch",
+   "points": 15,
+   "steam": "Achievements.HeavyHitter",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.HeavyHitter]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "cartoon_chaos",
+   "name": "Cartoon Chaos",
+   "desc": "Unlock the TV Sketch",
+   "points": 15,
+   "steam": "Achievements.CartoonChaos",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.CartoonChaos]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "time_is_an_illusion",
+   "name": "Time is an Illusion",
+   "desc": "Unlock the Watch Sketch",
+   "points": 15,
+   "steam": "Achievements.TimeIsAnIllusion",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.TimeIsAnIllusion]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "suit_up",
+   "name": "Suit Up!",
+   "desc": "Put on a costume for the first time",
+   "points": 15,
+   "steam": "Achievements.SuitUp",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.SuitUp]/Value",
+    "target": 1,
+    "show_progress": false
+   }
+  },
+  {
+   "id": "dial_tone",
+   "name": "Dial Tone",
+   "desc": "Dial the wrong number on a phone 3 times",
+   "points": 10,
+   "steam": "Achievements.DialTone",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.DialTone]/Value",
+    "target": 3
+   }
+  },
+  {
+   "id": "eraser",
+   "name": "Eraser",
+   "desc": "Thin 50 Enemies",
+   "points": 25,
+   "steam": "Achievements.Eraser",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.Eraser]/Value",
+    "target": 50
+   }
+  },
+  {
+   "id": "painter",
+   "name": "Painter",
+   "desc": "Paint (befriend) 50 Enemies",
+   "points": 25,
+   "steam": "Achievements.Painter",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.Painter]/Value",
+    "target": 50
+   }
+  },
+  {
+   "id": "mickey_uncaged",
+   "name": "Mickey Uncaged",
+   "desc": "Free 12 Gremlins from their cages",
+   "points": 25,
+   "steam": "Achievements.MickeyUncaged",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.MickeyUncaged]/Value",
+    "target": 12
+   }
+  },
+  {
+   "id": "its_over_one_thousand",
+   "name": "It's Over One Thousand!!!",
+   "desc": "Collect 1001 E-Tickets",
+   "points": 25,
+   "steam": "Achievements.ItsOverOneThousand",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.ItsOverOneThousand]/Value",
+    "target": 1001
+   }
+  },
+  {
+   "id": "rage_room",
+   "name": "Fragile",
+   "desc": "Destroy 100 destructables",
+   "points": 10,
+   "steam": "Achievements.RageRoom",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.RageRoom]/Value",
+    "target": 100
+   }
+  },
+  {
+   "id": "clumsy_lifeguard",
+   "name": "Clumsy Lifeguard",
+   "desc": "Knock 10 enemies in to Thinner",
+   "points": 10,
+   "steam": "Achievements.ClumsyLifeguard",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.ClumsyLifeguard]/Value",
+    "target": 10
+   }
+  },
+  {
+   "id": "square_eyes",
+   "name": "Square Eyes",
+   "desc": "Use the TV Sketch to attract the attention of 5 Blotlings simultaneously",
+   "points": 10,
+   "steam": "Achievements.SquareEyes",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.SquareEyes]/Value",
+    "target": 5
+   }
+  },
+  {
+   "id": "moviegoer",
+   "name": "Moviegoer",
+   "desc": "Collect 36 Film Reels",
+   "points": 25,
+   "steam": "Achievements.Moviegoer",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.Moviegoer]/Value",
+    "target": 36
+   }
+  },
+  {
+   "id": "feisty_friends",
+   "name": "Feisty Friends",
+   "desc": "Have a total of 5 Blotlings painted simultaneously",
+   "points": 10,
+   "steam": "Achievements.FeistyFriends",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.FeistyFriends]/Value",
+    "target": 5
+   }
+  },
+  {
+   "id": "get_off_me",
+   "name": "Get Off Me!",
+   "desc": "Knock back 3 enemies with one Spin Attack",
+   "points": 10,
+   "steam": "Achievements.GetOffMe",
+   "rule": {
+    "type": "flag",
+    "path": "PersistentData/AchievementProgress[Key.TagName=Achievements.GetOffMe]/Value",
+    "target": 3
+   }
+  },
+  {
+   "id": "costumes_4",
+   "name": "Dress Rehearsal",
+   "desc": "Unlock 4 costumes",
+   "points": 10,
+   "rule": {
+    "type": "count",
+    "path": "PersistentData/CostumeData/UnlockedMickeyCostumes[*]/TagName",
+    "target": 4
+   }
+  }
+ ]
+}

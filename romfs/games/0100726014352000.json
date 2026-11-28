@@ -1,0 +1,383 @@
+{
+  "title_id": "0100726014352000",
+  "name": "Diablo II: Resurrected",
+  "reader": "binary_le",
+  "save_files": [
+    "*/*.d2s"
+  ],
+  "fileSize": 153600,
+  "achievements": [
+    {
+      "id": "class_amazon",
+      "name": "Rogue Archer",
+      "desc": "Create an Amazon character",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "offset": 84,
+        "size": 1,
+        "target": 0
+      }
+    },
+    {
+      "id": "class_sorceress",
+      "name": "Elemental Mistress",
+      "desc": "Create a Sorceress character",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "offset": 84,
+        "size": 1,
+        "target": 1
+      }
+    },
+    {
+      "id": "class_necromancer",
+      "name": "Master of the Dead",
+      "desc": "Create a Necromancer character",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "offset": 84,
+        "size": 1,
+        "target": 2
+      }
+    },
+    {
+      "id": "class_paladin",
+      "name": "Holy Warrior",
+      "desc": "Create a Paladin character",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "offset": 84,
+        "size": 1,
+        "target": 3
+      }
+    },
+    {
+      "id": "class_barbarian",
+      "name": "Lord of Destruction",
+      "desc": "Create a Barbarian character",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "offset": 84,
+        "size": 1,
+        "target": 4
+      }
+    },
+    {
+      "id": "class_druid",
+      "name": "Shapeshifter",
+      "desc": "Create a Druid character",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "offset": 84,
+        "size": 1,
+        "target": 5
+      }
+    },
+    {
+      "id": "class_assassin",
+      "name": "Shadow Disciple",
+      "desc": "Create an Assassin character",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "offset": 84,
+        "size": 1,
+        "target": 6
+      }
+    },
+    {
+      "id": "level_10",
+      "name": "Rising Hero",
+      "desc": "Reach level 10 with any character",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "offset": 85,
+        "size": 1,
+        "target": 10
+      }
+    },
+    {
+      "id": "level_25",
+      "name": "Seasoned Adventurer",
+      "desc": "Reach level 25 with any character",
+      "points": 25,
+      "rule": {
+        "type": "flag",
+        "offset": 85,
+        "size": 1,
+        "target": 25
+      }
+    },
+    {
+      "id": "level_50",
+      "name": "Veteran Slayer",
+      "desc": "Reach level 50 with any character",
+      "points": 50,
+      "rule": {
+        "type": "flag",
+        "offset": 85,
+        "size": 1,
+        "target": 50
+      }
+    },
+    {
+      "id": "level_75",
+      "name": "Champion of Sanctuary",
+      "desc": "Reach level 75 with any character",
+      "points": 100,
+      "rule": {
+        "type": "flag",
+        "offset": 85,
+        "size": 1,
+        "target": 75
+      }
+    },
+    {
+      "id": "level_90",
+      "name": "Legendary Nephalem",
+      "desc": "Reach level 90 with any character",
+      "points": 200,
+      "rule": {
+        "type": "flag",
+        "offset": 85,
+        "size": 1,
+        "target": 90
+      }
+    },
+    {
+      "id": "level_99",
+      "name": "Immortal",
+      "desc": "Reach the maximum level 99 with any character",
+      "points": 500,
+      "rule": {
+        "type": "flag",
+        "offset": 85,
+        "size": 1,
+        "target": 99
+      }
+    },
+    {
+      "id": "act1_normal",
+      "name": "Fall of the Rogues",
+      "desc": "Complete Act I on Normal difficulty",
+      "points": 25,
+      "rule": {
+        "type": "flag",
+        "offset": 138,
+        "size": 1,
+        "target": 0,
+        "needs": {
+          "offset": 140,
+          "size": 1,
+          "min": 1
+        }
+      }
+    },
+    {
+      "id": "act2_normal",
+      "name": "The Summoner's Fall",
+      "desc": "Complete Act II on Normal difficulty",
+      "points": 25,
+      "rule": {
+        "type": "flag",
+        "offset": 138,
+        "size": 1,
+        "target": 0,
+        "needs": {
+          "offset": 141,
+          "size": 1,
+          "min": 1
+        }
+      }
+    },
+    {
+      "id": "act3_normal",
+      "name": "Mephisto's Soulstone",
+      "desc": "Complete Act III on Normal difficulty",
+      "points": 25,
+      "rule": {
+        "type": "flag",
+        "offset": 138,
+        "size": 1,
+        "target": 0,
+        "needs": {
+          "offset": 142,
+          "size": 1,
+          "min": 1
+        }
+      }
+    },
+    {
+      "id": "act4_normal",
+      "name": "Terror's End",
+      "desc": "Complete Act IV on Normal difficulty (Defeat Diablo)",
+      "points": 50,
+      "rule": {
+        "type": "flag",
+        "offset": 138,
+        "size": 1,
+        "target": 0,
+        "needs": {
+          "offset": 143,
+          "size": 1,
+          "min": 1
+        }
+      }
+    },
+    {
+      "id": "act5_normal",
+      "name": "Destruction's End",
+      "desc": "Complete Act V on Normal difficulty (Defeat Baal)",
+      "points": 100,
+      "rule": {
+        "type": "flag",
+        "offset": 138,
+        "size": 1,
+        "target": 0,
+        "needs": {
+          "offset": 144,
+          "size": 1,
+          "min": 1
+        }
+      }
+    },
+    {
+      "id": "nightmare_complete",
+      "name": "Nightmare Overcome",
+      "desc": "Complete the game on Nightmare difficulty",
+      "points": 100,
+      "rule": {
+        "type": "flag",
+        "offset": 138,
+        "size": 1,
+        "target": 1,
+        "needs": {
+          "offset": 156,
+          "size": 16
+        }
+      }
+    },
+    {
+      "id": "hell_complete",
+      "name": "Hell Conquered",
+      "desc": "Complete the game on Hell difficulty",
+      "points": 200,
+      "rule": {
+        "type": "flag",
+        "offset": 138,
+        "size": 1,
+        "target": 2,
+        "needs": {
+          "offset": 172,
+          "size": 16
+        }
+      }
+    },
+    {
+      "id": "gold_100000",
+      "name": "Wealthy Wanderer",
+      "desc": "Accumulate 100,000 gold",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "offset": 130,
+        "size": 4,
+        "target": 100000
+      }
+    },
+    {
+      "id": "gold_1000000",
+      "name": "Merchant Prince",
+      "desc": "Accumulate 1,000,000 gold",
+      "points": 25,
+      "rule": {
+        "type": "flag",
+        "offset": 130,
+        "size": 4,
+        "target": 1000000
+      }
+    },
+    {
+      "id": "gold_10000000",
+      "name": "Treasure Hoarder",
+      "desc": "Accumulate 10,000,000 gold",
+      "points": 100,
+      "rule": {
+        "type": "flag",
+        "offset": 130,
+        "size": 4,
+        "target": 10000000
+      }
+    },
+    {
+      "id": "experience_1000000",
+      "name": "Experienced Fighter",
+      "desc": "Gain 1,000,000 experience",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "offset": 122,
+        "size": 8,
+        "target": 1000000
+      }
+    },
+    {
+      "id": "experience_100000000",
+      "name": "Battle-Hardened",
+      "desc": "Gain 100,000,000 experience",
+      "points": 50,
+      "rule": {
+        "type": "flag",
+        "offset": 122,
+        "size": 8,
+        "target": 100000000
+      }
+    },
+    {
+      "id": "experience_1000000000",
+      "name": "Ancient Warrior",
+      "desc": "Gain 1,000,000,000 experience",
+      "points": 100,
+      "rule": {
+        "type": "flag",
+        "offset": 122,
+        "size": 8,
+        "target": 1000000000
+      }
+    },
+    {
+      "id": "hardcore",
+      "name": "Iron Will",
+      "desc": "Create a Hardcore character (permadeath mode)",
+      "points": 50,
+      "rule": {
+        "type": "flag",
+        "offset": 84,
+        "size": 1,
+        "target": 0,
+        "needs": {
+          "offset": 138,
+          "size": 1
+        }
+      }
+    },
+    {
+      "id": "all_classes",
+      "name": "Nephalem Pantheon",
+      "desc": "Create a character of each class (7 classes)",
+      "points": 200,
+      "rule": {
+        "type": "count",
+        "names": ["class_amazon", "class_sorceress", "class_necromancer", "class_paladin", "class_barbarian", "class_druid", "class_assassin"],
+        "target": 7
+      }
+    }
+  ]
+}

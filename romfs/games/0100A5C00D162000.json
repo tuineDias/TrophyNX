@@ -1,0 +1,430 @@
+{
+  "title_id": "0100A5C00D162000",
+  "name": "Cuphead",
+  "reader": "json",
+  "save_files": [
+    "cuphead_ach.sav"
+  ],
+  "achievements": [
+    {
+      "id": "defeatboss",
+      "name": "Taking Names",
+      "desc": "Defeat a boss",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=0]"
+      }
+    },
+    {
+      "id": "parryapprentice",
+      "name": "Parry Persistance",
+      "desc": "Complete 20 parries",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=1]"
+      }
+    },
+    {
+      "id": "parrymaster",
+      "name": "Parry Performance",
+      "desc": "Complete 100 parries",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=2]"
+      }
+    },
+    {
+      "id": "exwin",
+      "name": "Ceramic Strike",
+      "desc": "Defeat a boss with an Extra Special move",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=3]"
+      }
+    },
+    {
+      "id": "superwin",
+      "name": "Porcelain Power",
+      "desc": "Defeat a boss with a Super Art",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=4]"
+      }
+    },
+    {
+      "id": "parrychain",
+      "name": "Bouncing Ball",
+      "desc": "Parry five times before hitting the ground",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=5]"
+      }
+    },
+    {
+      "id": "nohitstaken",
+      "name": "Perfect Run",
+      "desc": "Complete a level without getting hit",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=6]"
+      }
+    },
+    {
+      "id": "arankworld1",
+      "name": "Sheriff",
+      "desc": "Obtain an A-Rank or higher on all bosses in Inkwell Isle I",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=7]"
+      }
+    },
+    {
+      "id": "arankworld2",
+      "name": "Boss",
+      "desc": "Obtain an A-Rank or higher on all bosses in Inkwell Isle II",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=8]"
+      }
+    },
+    {
+      "id": "arankworld3",
+      "name": "Mayor",
+      "desc": "Obtain an A-Rank or higher on all bosses in Inkwell Isle III",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=9]"
+      }
+    },
+    {
+      "id": "completeworld1",
+      "name": "A Walk in the Park",
+      "desc": "Defeat every boss in Inkwell Isle I",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=10]"
+      }
+    },
+    {
+      "id": "completeworld2",
+      "name": "A Day at the Fair",
+      "desc": "Defeat every boss in Inkwell Isle II",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=11]"
+      }
+    },
+    {
+      "id": "completeworld3",
+      "name": "A Trip Downtown",
+      "desc": "Defeat every boss in Inkwell Isle III",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=12]"
+      }
+    },
+    {
+      "id": "unlockedallsupers",
+      "name": "Magician Lord",
+      "desc": "Obtain all Super Arts",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=13]"
+      }
+    },
+    {
+      "id": "foundalllevelmoney",
+      "name": "Coffers Full",
+      "desc": "Get every coin in all of the levels",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=14]"
+      }
+    },
+    {
+      "id": "boughtallitems",
+      "name": "Butter-and-Egg Man",
+      "desc": "Buy everything in Porkrind's Shop",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=15]"
+      }
+    },
+    {
+      "id": "completedicepalace",
+      "name": "Casino Night",
+      "desc": "Complete the Casino",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=16]"
+      }
+    },
+    {
+      "id": "arankworld4",
+      "name": "King",
+      "desc": "Obtain an A-Rank or higher on all bosses in Inkwell Hell",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=17]"
+      }
+    },
+    {
+      "id": "goodending",
+      "name": "Souls Saved",
+      "desc": "Complete the game on Normal",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=18]"
+      }
+    },
+    {
+      "id": "srank",
+      "name": "Put On a Show",
+      "desc": "Get an S-Rank",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=19]"
+      }
+    },
+    {
+      "id": "newgameplus",
+      "name": "Beat The Devil At His Own Game",
+      "desc": "Complete the game on Expert",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=20]"
+      }
+    },
+    {
+      "id": "foundsecretpassage",
+      "name": "Cutting Corners",
+      "desc": "Find a shortcut",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=21]"
+      }
+    },
+    {
+      "id": "smallplaneonlywin",
+      "name": "Bravo Zulu P-26",
+      "desc": "Defeat a boss using only the mini-plane bullets",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=22]"
+      }
+    },
+    {
+      "id": "foundallmoney",
+      "name": "High Roller",
+      "desc": "Get every coin in the game",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=23]"
+      }
+    },
+    {
+      "id": "pacifistrun",
+      "name": "Pacifist",
+      "desc": "Complete all levels without killing an enemy",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=24]"
+      }
+    },
+    {
+      "id": "nohitstakendicepalace",
+      "name": "Rolling Sixes",
+      "desc": "Defeat King Dice without taking a hit",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=25]"
+      }
+    },
+    {
+      "id": "badending",
+      "name": "Selling Out",
+      "desc": "Give in to the Devil",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=26]"
+      }
+    },
+    {
+      "id": "completedevil",
+      "name": "Swing You Sinner",
+      "desc": "Defeat the Devil",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=27]"
+      }
+    },
+    {
+      "id": "completeworlddlc",
+      "name": "A Vacation in the Wilds",
+      "desc": "Defeat every boss in Inkwell Isle IV",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=28]"
+      }
+    },
+    {
+      "id": "arankworlddlc",
+      "name": "Ranger",
+      "desc": "Obtain an A-Rank or Higher on all bosses in Inkwell Isle IV",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=29]"
+      }
+    },
+    {
+      "id": "defeatbossaschalice",
+      "name": "Alive and Kicking",
+      "desc": "Defeat a boss with Ms. Chalice",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=30]"
+      }
+    },
+    {
+      "id": "defeatxbossesaschalice",
+      "name": "Decadent",
+      "desc": "Defeat 10 bosses with Ms. Chalice",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=31]"
+      }
+    },
+    {
+      "id": "chalicesuperwin",
+      "name": "The Golden Touch",
+      "desc": "Defeat a boss with one of Ms. Chalice's Super Arts",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=32]"
+      }
+    },
+    {
+      "id": "defeatbossdlcweapon",
+      "name": "The Latest Sensation",
+      "desc": "Defeat a boss with one of Porkrind's new weapons",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=33]"
+      }
+    },
+    {
+      "id": "defeatallkog",
+      "name": "Checkmate",
+      "desc": "Defeat all of the King of Games' Champions",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=34]"
+      }
+    },
+    {
+      "id": "defeatkoggauntlet",
+      "name": "A King's Admiration",
+      "desc": "Defeat the King's Gauntlet",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=35]"
+      }
+    },
+    {
+      "id": "defeatsaltbaker",
+      "name": "Compliments to the Chef",
+      "desc": "Complete your quest on Inkwell Isle IV",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=36]"
+      }
+    },
+    {
+      "id": "srankanydlc",
+      "name": "Cooked to Perfection",
+      "desc": "Get an S-Rank on a stage of Inkwell Isle IV",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=37]"
+      }
+    },
+    {
+      "id": "defeatbossnominions",
+      "name": "The High Hat",
+      "desc": "Defeat a boss on Inkwell Isle IV without killing any of its minions",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=38]"
+      }
+    },
+    {
+      "id": "hp9",
+      "name": "Hearty",
+      "desc": "Have 9HP at one time",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=39]"
+      }
+    },
+    {
+      "id": "defeatdevilphase2",
+      "name": "A Horrible Night To Have a Curse",
+      "desc": "Survive the nightmare",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=40]"
+      }
+    },
+    {
+      "id": "paladin",
+      "name": "Paladin",
+      "desc": "Obtain great power",
+      "points": 10,
+      "rule": {
+        "type": "flag",
+        "path": "unlockedAchievements[=41]"
+      }
+    }
+  ]
+}

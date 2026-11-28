@@ -1,0 +1,275 @@
+{
+ "title_id": "010082400BCC6000",
+ "name": "Untitled Goose Game",
+ "reader": "nrbf",
+ "save_files": [
+  "Goose0",
+  "Goose1",
+  "Goose2"
+ ],
+ "_note": "From issue #58 (one finished save). Goose0 is a list of entries {key, boolValue, intValue}: every to-do and bonus goal is a key (goalLockout, goalSpeedyPub...). The four area to-do list achievements are left out: which goals belong to which list is not certain from one save.",
+ "achievements": [
+  {
+   "id": "t_launch",
+   "name": "Honk Honk",
+   "desc": "Launch the game 3 times",
+   "points": 10,
+   "rule": {
+    "type": "launches",
+    "target": 3
+   }
+  },
+  {
+   "id": "t_hours_3",
+   "name": "Horrible Goose",
+   "desc": "Play for 3 hours",
+   "points": 10,
+   "rule": {
+    "type": "playtime_hours",
+    "target": 3
+   }
+  },
+  {
+   "id": "thank_you",
+   "name": "Thank you for playing our videogame",
+   "desc": "Finish the game",
+   "points": 25,
+   "steam": "ACH_THANK_YOU",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalFinale]/boolValue"
+   }
+  },
+  {
+   "id": "nasty",
+   "name": "Nasty",
+   "desc": "Lock the groundskeeper out of the garden",
+   "points": 10,
+   "steam": "ACH_NASTY",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalLockout]/boolValue"
+   }
+  },
+  {
+   "id": "yummy",
+   "name": "Yummy",
+   "desc": "Cabbage picnic",
+   "points": 10,
+   "steam": "ACH_YUMMY",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalCabbage]/boolValue"
+   }
+  },
+  {
+   "id": "ghastly",
+   "name": "Ghastly",
+   "desc": "Trip the boy in the puddle",
+   "points": 10,
+   "steam": "ACH_GHASTLY",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalPuddle]/boolValue"
+   }
+  },
+  {
+   "id": "noisy",
+   "name": "Noisy",
+   "desc": "Make the shop scales go ding",
+   "points": 10,
+   "steam": "ACH_NOISY",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalScales]/boolValue"
+   }
+  },
+  {
+   "id": "unlucky",
+   "name": "Unlucky",
+   "desc": "Open an umbrella inside the TV shop",
+   "points": 10,
+   "steam": "ACH_UNLUCKY",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalUmbrella]/boolValue"
+   }
+  },
+  {
+   "id": "devious",
+   "name": "Devious",
+   "desc": "Make someone from outside the high street buy back their own stuff",
+   "points": 10,
+   "steam": "ACH_DEVIOUS",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalBuyBack2]/boolValue"
+   }
+  },
+  {
+   "id": "beautiful",
+   "name": "Beautiful",
+   "desc": "Collect the five flowers",
+   "points": 10,
+   "steam": "ACH_BEAUTIFUL",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalFlowers]/boolValue"
+   }
+  },
+  {
+   "id": "dreadful",
+   "name": "Dreadful",
+   "desc": "Trap the boy in the garage",
+   "points": 10,
+   "steam": "ACH_DREADFUL",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalWimpGarage]/boolValue"
+   }
+  },
+  {
+   "id": "careful",
+   "name": "Careful",
+   "desc": "Catch an object as it's thrown over the fence",
+   "points": 10,
+   "steam": "ACH_CAREFUL",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalCatch]/boolValue"
+   }
+  },
+  {
+   "id": "intrepid",
+   "name": "Intrepid",
+   "desc": "Get thrown over the fence",
+   "points": 10,
+   "steam": "ACH_INTREPID",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalThrownGoose]/boolValue"
+   }
+  },
+  {
+   "id": "pretty",
+   "name": "Pretty",
+   "desc": "Dress up the bust with things from outside the back gardens",
+   "points": 10,
+   "steam": "ACH_PRETTY",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalBust2]/boolValue"
+   }
+  },
+  {
+   "id": "nimble",
+   "name": "Nimble",
+   "desc": "Score a goal",
+   "points": 10,
+   "steam": "ACH_NIMBLE",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalFootball]/boolValue"
+   }
+  },
+  {
+   "id": "lovely",
+   "name": "Lovely",
+   "desc": "Sail the toy boat under a bridge",
+   "points": 10,
+   "steam": "ACH_LOVELY",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalBoatBridge]/boolValue"
+   }
+  },
+  {
+   "id": "elegant",
+   "name": "Elegant",
+   "desc": "Perform at the pub wearing a ribbon",
+   "points": 10,
+   "steam": "ACH_ELEGANT",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalPerformRibbon]/boolValue"
+   }
+  },
+  {
+   "id": "cheeky",
+   "name": "Cheeky",
+   "desc": "Steal the old man's woolen hat",
+   "points": 10,
+   "steam": "ACH_CHEEKY",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalOldManHat]/boolValue"
+   }
+  },
+  {
+   "id": "speedy_garden",
+   "name": "The Garden, Quickly",
+   "desc": "Complete the garden to-do list before the church bells ring",
+   "points": 25,
+   "steam": "ACH_SPEEDY_GARDEN",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalSpeedyGarden]/boolValue"
+   }
+  },
+  {
+   "id": "speedy_shops",
+   "name": "The High Street, Quickly",
+   "desc": "Complete the high street to-do list before the church bells ring",
+   "points": 25,
+   "steam": "ACH_SPEEDY_SHOPS",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalSpeedyShops]/boolValue"
+   }
+  },
+  {
+   "id": "speedy_backyards",
+   "name": "The Back Gardens, Quickly",
+   "desc": "Complete the back gardens to-do list before the church bells ring",
+   "points": 25,
+   "steam": "ACH_SPEEDY_BACKYARDS",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalSpeedyBackyards]/boolValue"
+   }
+  },
+  {
+   "id": "speedy_pub",
+   "name": "The Pub, Quickly",
+   "desc": "Complete the pub to-do list before the church bells ring",
+   "points": 25,
+   "steam": "ACH_SPEEDY_PUB",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goalSpeedyPub]/boolValue"
+   }
+  },
+  {
+   "id": "secret_prize",
+   "name": "A Secret Prize",
+   "desc": "Earn every other trophy",
+   "points": 50,
+   "steam": "ACH_SECRET_PRIZE",
+   "rule": {
+    "type": "flag",
+    "path": "entries[key=goal100]/boolValue"
+   }
+  },
+  {
+   "id": "goals_20",
+   "name": "To-Do List",
+   "desc": "Tick 20 goals off the to-do lists",
+   "points": 10,
+   "rule": {
+    "type": "count",
+    "path": "entries[*]/boolValue",
+    "target": 20
+   }
+  }
+ ]
+}
