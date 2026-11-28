@@ -21,6 +21,7 @@ jobs:
 
       - name: Configure devkitPro mirrors
         run: |
+          sudo mkdir -p /etc/pacman.d
           echo 'Server = https://pkg.devkitpro.org/packages/$repo/$arch' | sudo tee /etc/pacman.d/mirrorlist
           echo 'Server = https://mirrors.tuna.tsinghua.edu.cn/devkitpro/packages/$repo/$arch' | sudo tee -a /etc/pacman.d/mirrorlist
           echo 'Server = https://mirror.nyist.edu.cn/devkitpro/packages/$repo/$arch' | sudo tee -a /etc/pacman.d/mirrorlist
