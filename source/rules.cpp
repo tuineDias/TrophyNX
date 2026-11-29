@@ -359,6 +359,7 @@ bool parseGameDef(const char* text, GameDef& out, std::string& err) {
 }
 
 void loadGameDefs(const std::string& dir, std::map<uint64_t, GameDef>& defs, std::string& errors, std::vector<std::string>& loaded) {
+    plat::trace("loadGameDefs: scanning " + dir);
     for (const std::string& f : listDir(dir)) {
         if (f.size() < 6 || f.substr(f.size() - 5) != ".json") continue;
         cJSON* root = loadJson(dir + "/" + f);
@@ -368,7 +369,7 @@ void loadGameDefs(const std::string& dir, std::map<uint64_t, GameDef>& defs, std
         bool ok = gameDefFromJson(root, d, e);
         cJSON_Delete(root);
         if (!e.empty()) errors += f + ": " + e;
-        if (ok) { loaded.push_back(dir + "/" + f + " (" + std::to_string(d.achs.size()) + " achievements)"); defs[d.id] = std::move(d); }  // later folders override earlier ones
+        if (ok) { loaded.push_back(dir + "/" + f + " (" + std::to_string(d.achs.size()) + " achievements)"); defs[d.id] = std::move(d); plat::trace("loadGameDefs: loaded " + f + " (" + std::to_string(d.achs.size()) + " achievements) id=" + std::to_string(d.id)); }  // later folders override earlier ones
     }
 }
 
