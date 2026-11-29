@@ -6,7 +6,7 @@
 #include "games_bin.h"
 #include "overlay_data.h"
 #include "heap.h"
-#include "shared_fileutil.cpp"
+#include "shared_fileutil.h"
 #include <malloc.h>
 #include <strings.h>
 #include <sys/stat.h>
