@@ -37,11 +37,6 @@ public:
     virtual void listSaveFiles(std::vector<std::pair<std::string, uint64_t>>& /*out*/) {}
 };
 
-// Expands glob patterns in a Game's saveFiles against the files available in a SaveSource.
-std::vector<std::string> expandSaveFiles(const Game& g, SaveSource& src);
-
-struct GameDef {
-
 struct GameDef {
     uint64_t id = 0;
     std::string name, reader, magic, xorKey;

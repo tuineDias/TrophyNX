@@ -10,6 +10,16 @@
 #include <cstring>
 #include <ctime>
 
+// Expands glob patterns in a Game's saveFiles against the files available in a SaveSource.
+std::vector<std::string> expandSaveFiles(const Game& g, SaveSource& src) {
+    std::vector<std::pair<std::string, uint64_t>> availablePairs;
+    src.listSaveFiles(availablePairs);
+    std::vector<std::string> available;
+    available.reserve(availablePairs.size());
+    for (const auto& p : availablePairs) available.push_back(p.first);
+    return expandGlobs(g.saveFiles, available);
+}
+
 // ---------------------------------------------------------------- crc32
 uint32_t crc32str(const std::string& s) {
     static uint32_t table[256];
