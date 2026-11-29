@@ -177,8 +177,8 @@ void plat::listGames(std::vector<GameInfo>& out, ProgressFn progress, void* ctx)
         if (progress) progress((int)i, (int)recs.size(), ctx);
         GameInfo g;
         g.id = recs[i].application_id;
-        char tid[40];
-        snprintf(tid, sizeof(tid), "games: %zu %016lX", i, (unsigned long)g.id);
+        char tid[64];
+        snprintf(tid, sizeof(tid), "games: %zu %016llX", i, (unsigned long long)g.id);
         trace(tid);
         u64 sz = 0;
         if (R_SUCCEEDED(nsGetApplicationControlData(NsApplicationControlSource_Storage, g.id, ctl.get(), sizeof(NsApplicationControlData), &sz))) {
