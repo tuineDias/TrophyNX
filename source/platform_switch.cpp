@@ -182,34 +182,12 @@ void plat::listGames(std::vector<GameInfo>& out, ProgressFn progress, void* ctx)
         trace(tid);
         u64 sz = 0;
         if (R_SUCCEEDED(nsGetApplicationControlData(NsApplicationControlSource_Storage, g.id, ctl.get(), sizeof(NsApplicationControlData), &sz))) {
-            // Use nacpGetLanguageEntry to get the proper language entry (works with current libnx)
+            // Get the name for the current system language using the current libnx API
             NacpLanguageEntry* le = NULL;
-            int idx = -1;
-            if (R_SUCCEEDED(nacpGetLanguageEntry(&ctl->nacp, &le)) && le) idx = (int)le->lang;  // le->lang is the language index
-
-            // Get all language names using the current libnx API
-            std::vector<std::string> names;
-            NacpStruct* nacp = &ctl->nacp;
-
-            // Try to get titles using the modern API
-            NacpLanguageEntry entries[16];
-            s32 count = 0;
-            Result rc = nacpGetLanguageEntries(nacp, entries, 16, &count);
-            if (R_SUCCEEDED(rc) && count > 0) {
-                for (int li = 0; li < count; li++) {
-                    names.push_back(std::string(entries[li].name, strnlen(entries[li].name, 0x200)));
-                }
-            } else {
-                // Fallback: try to read directly if API fails (older libnx compatibility)
-                // This may not work on newer libnx but won't crash
-                for (int li = 0; li < 16; li++) {
-                    // Can't access lang_data directly anymore, skip if API failed
-                    break;
-                }
+            if (R_SUCCEEDED(nacpGetLanguageEntry(&ctl->nacp, &le)) && le && isCleanText(le->name)) {
+                g.name = std::string(le->name, strnlen(le->name, 0x200));
             }
-
-            if (idx >= 0 && idx < (int)names.size() && isCleanText(names[idx])) g.name = names[idx];
-            for (size_t li = 0; li < names.size() && !isCleanText(g.name); li++) g.name = names[li];
+            // If that fails or name is not clean, fall back to title ID
             if (!isCleanText(g.name)) g.name.clear();
             if (sz > sizeof(NacpStruct)) g.iconJpeg.assign(ctl->icon, ctl->icon + (sz - sizeof(NacpStruct)));
         }
